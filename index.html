@@ -13,10 +13,10 @@
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
       /* 蒼空テーマ（デフォルト・昼の空と雲の白） */
-      --bg-top: #cbeafe;
-      --bg-mid: #e0f2fe;
-      --bg-bot: #f0f9ff;
-      --panel: rgba(255, 255, 255, 0.90);
+      --bg-top: #c2e7ff;
+      --bg-mid: #dff2ff;
+      --bg-bot: #f4faff;
+      --panel: rgba(255, 255, 255, 0.94);
       --panel-solid: #ffffff;
       --ink: #0f172a;
       --muted: #475569;
@@ -30,7 +30,8 @@
       --sky: #0284c7;
       --soft: #e0f2fe;
       --input-bg: #f8fafc;
-      --shadow: 0 6px 24px -4px rgba(2, 132, 199, 0.10), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --card-bg: #ffffff;
+      --shadow: 0 8px 28px -4px rgba(2, 132, 199, 0.12), 0 2px 6px -1px rgba(15, 23, 42, 0.05);
       --ok: #059669;
       --fire: #dc2626;
       --water: #0284c7;
@@ -47,10 +48,10 @@
       color-scheme: dark;
       /* 夜空テーマ（星々の夜空と月光のゴールド） */
       --bg-top: #070b14;
-      --bg-mid: #0c1322;
-      --bg-bot: #111b30;
-      --panel: rgba(19, 28, 49, 0.88);
-      --panel-solid: #131c31;
+      --bg-mid: #0b1220;
+      --bg-bot: #10192d;
+      --panel: rgba(18, 27, 46, 0.92);
+      --panel-solid: #121b2e;
       --ink: #f1f5f9;
       --muted: #94a3b8;
       --line: #283652;
@@ -63,7 +64,8 @@
       --sky: #38bdf8;
       --soft: #1e293b;
       --input-bg: #0b1120;
-      --shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.45), 0 0 1px 1px rgba(56, 189, 248, 0.08);
+      --card-bg: #162138;
+      --shadow: 0 8px 28px -4px rgba(0, 0, 0, 0.5), 0 0 1px 1px rgba(56, 189, 248, 0.1);
       --ok: #34d399;
       --fire: #f87171;
       --water: #38bdf8;
@@ -84,7 +86,7 @@
       color: var(--ink);
       font-family: var(--body);
       font-size: 15px;
-      line-height: 1.7;
+      line-height: 1.65;
       position: relative;
       overflow-x: hidden;
     }
@@ -97,9 +99,9 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        radial-gradient(ellipse 55% 24% at 15% 6%, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 70%),
-        radial-gradient(ellipse 65% 28% at 82% 10%, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 72%),
-        radial-gradient(ellipse 45% 20% at 50% 22%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 70%);
+        radial-gradient(ellipse 55% 24% at 15% 6%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%),
+        radial-gradient(ellipse 65% 28% at 82% 10%, rgba(255, 255, 255, 0.7) 0%, rgba(255, 255, 255, 0) 72%),
+        radial-gradient(ellipse 45% 20% at 50% 22%, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0) 70%);
     }
     :root[data-theme="dark"] body::before {
       background-image:
@@ -117,31 +119,29 @@
     }
 
     [hidden] { display: none !important; }
+
+    /* 横幅をゆったり広げて視認性を確保 */
     .wrap {
       position: relative;
       z-index: 1;
-      max-width: 920px;
+      max-width: 1180px;
       margin: 0 auto;
-      padding-block: 22px 60px;
+      padding-block: 22px 64px;
       padding-left: max(16px, env(safe-area-inset-left, 0px));
       padding-right: max(16px, env(safe-area-inset-right, 0px));
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
+
     header {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px 16px;
-      padding-bottom: 4px;
     }
-    .title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .title-group { display: flex; flex-direction: column; gap: 2px; }
     .eyebrow {
       font-size: .72rem;
       font-weight: 700;
@@ -155,7 +155,6 @@
       font-size: 1.85rem;
       margin: 0;
       letter-spacing: .05em;
-      text-wrap: balance;
       background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -164,7 +163,7 @@
       display: block;
       font-family: var(--body);
       font-weight: 500;
-      font-size: .82rem;
+      font-size: .84rem;
       color: var(--muted);
       -webkit-text-fill-color: var(--muted);
       letter-spacing: .02em;
@@ -180,7 +179,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
       font-size: .82rem;
       font-weight: 700;
@@ -192,24 +191,23 @@
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       cursor: pointer;
     }
-    .theme-toggle:hover {
-      background: var(--gold-soft);
-    }
+    .theme-toggle:hover { background: var(--gold-soft); }
     .store-state {
       font-size: .76rem;
       color: var(--muted);
       background: var(--panel);
-      padding: 2px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       border: 1px solid var(--line);
     }
+
     nav.tabs {
       display: flex;
       gap: 6px;
       border-bottom: 1px solid var(--line);
     }
     nav.tabs a {
-      padding: 9px 18px;
+      padding: 10px 20px;
       color: var(--muted);
       text-decoration: none;
       font-weight: 700;
@@ -219,36 +217,31 @@
       margin-bottom: -1px;
       transition: background-color .15s, color .15s;
     }
-    nav.tabs a:hover {
-      color: var(--ink);
-      background: var(--panel);
-    }
+    nav.tabs a:hover { color: var(--ink); background: var(--panel); }
     nav.tabs a[aria-current="page"] {
       color: var(--accent);
       background: var(--panel);
       border-color: var(--line);
       border-bottom: 3px solid var(--gold);
     }
-    nav.tabs a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 2px solid var(--sky);
-      outline-offset: 2px;
-    }
+
     .count {
       font-variant-numeric: tabular-nums;
       font-weight: 700;
       font-size: .78rem;
       color: var(--gold);
       background: var(--gold-soft);
-      padding: 1px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
       margin-left: 6px;
     }
+
     section.panel {
       background: var(--panel);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--line);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 20px;
       display: flex;
       flex-direction: column;
@@ -256,9 +249,10 @@
       min-width: 0;
       box-shadow: var(--shadow);
     }
+
     h2 {
       font-family: var(--display);
-      font-size: 1.22rem;
+      font-size: 1.25rem;
       margin: 0;
       font-weight: 800;
       letter-spacing: .04em;
@@ -275,36 +269,24 @@
       background: linear-gradient(180deg, var(--accent) 0%, var(--gold) 100%);
       flex: none;
     }
-    h2 + p, .hint {
-      margin: 0;
-      color: var(--muted);
-      font-size: .85rem;
-    }
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: flex-end;
-    }
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
+    h2 + p, .hint { margin: 0; color: var(--muted); font-size: .85rem; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
     .field label {
       font-size: .75rem;
       color: var(--muted);
       font-weight: 700;
       letter-spacing: .04em;
     }
+
     input, select, textarea {
       font: inherit;
       color: var(--ink);
       background: var(--input-bg);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 7px 11px;
+      padding: 8px 12px;
       min-width: 0;
       transition: border-color .15s, box-shadow .15s;
     }
@@ -313,72 +295,84 @@
       box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.14);
       outline: none;
     }
-    textarea {
-      resize: vertical;
-      width: 100%;
-    }
-    .grow { flex: 1 1 180px; }
+    textarea { resize: vertical; width: 100%; }
+    .grow { flex: 1 1 200px; }
+
     button {
       font: inherit;
       font-weight: 700;
       cursor: pointer;
       border-radius: 8px;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border: 1px solid var(--line);
       background: var(--soft);
       color: var(--ink);
       transition: transform .08s, background-color .15s, border-color .15s;
     }
-    button:hover:not(:disabled) {
-      border-color: var(--accent);
-    }
-    button:active:not(:disabled) {
-      transform: translateY(1px);
-    }
+    button:hover:not(:disabled) { border-color: var(--accent); }
+    button:active:not(:disabled) { transform: translateY(1px); }
     button.primary {
       background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
       border-color: var(--accent);
       color: var(--accent-ink);
       box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);
     }
-    button.primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-    button.ghost {
-      background: transparent;
-      border-color: transparent;
-      color: var(--muted);
-    }
-    button.ghost:hover:not(:disabled) {
-      color: var(--ink);
-      background: var(--soft);
-    }
+    button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+    button.ghost:hover:not(:disabled) { color: var(--ink); background: var(--soft); }
     button.small { padding: 5px 11px; font-size: .8rem; }
     button:disabled { opacity: .45; cursor: default; }
+
+    /* フィルターバー */
+    .filter-box {
+      background: var(--input-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: .78rem;
+      font-weight: 700;
+      color: var(--muted);
+      min-width: 4.5em;
+    }
     .seg { display: flex; flex-wrap: wrap; gap: 5px; }
     .seg button {
       padding: 5px 13px;
-      font-weight: 600;
-      background: var(--input-bg);
+      font-weight: 700;
+      font-size: .84rem;
+      background: var(--panel-solid);
+      border-radius: 999px;
     }
     .seg button[aria-pressed="true"] {
       background: var(--accent);
       color: var(--accent-ink);
       border-color: var(--accent);
     }
+    .seg.small button { padding: 4px 10px; font-size: .8rem; }
+
+    /* 属性バッジ */
     .el {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 1.75em;
-      height: 1.75em;
+      width: 1.85em;
+      height: 1.85em;
       border-radius: 50%;
-      font-size: .78rem;
+      font-size: .8rem;
       font-weight: 700;
       color: #fff;
       flex: none;
       background: var(--none);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
     }
     .el[data-el="火"] { background: var(--fire); }
     .el[data-el="水"] { background: var(--water); }
@@ -394,24 +388,35 @@
     .seg button[data-el="風"][aria-pressed="true"] { background: var(--wind); border-color: var(--wind); }
     .seg button[data-el="光"][aria-pressed="true"] { background: var(--light); border-color: var(--light); text-shadow: 0 1px 2px rgba(0,0,0,.35); }
     .seg button[data-el="闇"][aria-pressed="true"] { background: var(--dark); border-color: var(--dark); }
+
+    /* 一覧グリッド（2列ゆったり配置、カテゴリ単体選択時は1列全幅） */
     .lists {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
       gap: 18px;
     }
+    .lists.single-col {
+      grid-template-columns: 1fr;
+    }
+    @media (max-width: 540px) {
+      .lists { grid-template-columns: 1fr; }
+    }
+
     .list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 10px;
       min-width: 0;
       background: var(--input-bg);
-      border: 1px solid var(--line-soft);
-      border-radius: 10px;
-      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
     }
     .list h3 {
-      margin: 0 0 4px;
-      font-size: .96rem;
+      margin: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--line);
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -423,143 +428,167 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      border-top: 1px solid var(--line);
+      gap: 10px;
     }
-    .list li {
+
+    /* 1アイテムごとのカードデザイン */
+    .list li.item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 11px 13px;
       display: flex;
-      align-items: flex-start;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+      transition: border-color .15s;
+    }
+    .list li.item-card:hover {
+      border-color: var(--accent);
+    }
+    .item-head {
+      display: flex;
+      align-items: center;
       gap: 8px;
-      padding: 8px 2px;
-      border-bottom: 1px solid var(--line-soft);
-      min-width: 0;
+      flex-wrap: wrap;
     }
-    .list li:last-child { border-bottom: none; }
-    .list li .el { margin-top: 2px; }
-    .list li .nm {
-      flex: 1;
-      min-width: 0;
-      overflow-wrap: anywhere;
-      cursor: pointer;
-    }
-    .list li .nm:hover .title-txt {
-      color: var(--accent);
-      text-decoration: underline dotted;
-      text-underline-offset: 3px;
-    }
-    .list li .title-txt { font-weight: 700; }
-    .list li .memo {
-      display: block;
-      font-size: .76rem;
-      color: var(--muted);
-      margin-top: 2px;
-      line-height: 1.5;
-    }
-    .list li details.detail {
-      display: block;
-      margin-top: 5px;
-      font-size: .75rem;
-      background: transparent;
-      border: none;
-      padding: 0;
-    }
-    .list li details.detail summary {
-      font-size: .75rem;
-      color: var(--accent);
+    .item-title {
       font-weight: 700;
-      display: inline-block;
+      font-size: .98rem;
+      color: var(--ink);
     }
-    .list li details.detail div {
+    .item-actions {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 1px 7px;
+      line-height: 1.4;
+    }
+
+    /* メモは普段2行でスッキリ表示し、展開時のみ全文表示 */
+    .item-memo {
+      font-size: .82rem;
+      color: var(--muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .item-card.expanded .item-memo {
+      display: block;
+      -webkit-line-clamp: unset;
+      overflow: visible;
+      color: var(--ink);
+      background: var(--input-bg);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line-soft);
+    }
+
+    .item-detail-box {
+      display: none;
       white-space: pre-wrap;
+      font-size: .8rem;
+      line-height: 1.65;
       background: var(--soft);
       border: 1px solid var(--line);
       border-radius: 8px;
-      padding: 8px 10px;
-      margin-top: 4px;
-      max-height: 280px;
-      overflow: auto;
+      padding: 10px 12px;
+      max-height: 360px;
+      overflow-y: auto;
       color: var(--ink);
-      line-height: 1.6;
-      cursor: text;
+      margin-top: 2px;
     }
-    .list li .tag {
-      display: inline-block;
-      font-size: .68rem;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--soft);
+    .item-card.expanded .item-detail-box {
+      display: block;
+    }
+
+    .btn-mini {
+      padding: 3px 9px;
+      font-size: .75rem;
+      border-radius: 6px;
+      background: var(--input-bg);
       border: 1px solid var(--line);
-      border-radius: 4px;
-      padding: 0 5px;
-      margin-left: 5px;
-      vertical-align: 1px;
-      line-height: 1.5;
-    }
-    .seg.small button { padding: 3px 9px; font-size: .8rem; }
-    .filters { display: flex; flex-direction: column; gap: 8px; }
-    .list li button {
-      padding: 2px 7px;
-      font-size: .78rem;
-      background: transparent;
-      border-color: transparent;
       color: var(--muted);
     }
-    .list li button:hover { color: var(--fire); background: rgba(220, 38, 38, 0.08); }
-    .empty { color: var(--muted); font-size: .85rem; padding: 12px 0; text-align: center; }
+    .btn-mini:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-mini.toggle-detail {
+      color: var(--accent);
+      background: var(--soft);
+      font-weight: 700;
+    }
+    .btn-mini.del:hover {
+      color: var(--fire);
+      border-color: var(--fire);
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    .empty { color: var(--muted); font-size: .88rem; padding: 18px 0; text-align: center; }
+
     .stepper {
       display: inline-flex;
       align-items: center;
-      background: var(--panel-solid);
+      background: var(--input-bg);
       border: 1px solid var(--line);
       border-radius: 6px;
-      flex: none;
+      overflow: hidden;
     }
-    .list li .stepper button {
-      padding: 0 7px;
-      font-size: .92rem;
+    .stepper button {
+      padding: 1px 7px;
+      font-size: .88rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
       color: var(--ink);
     }
-    .list li .stepper button:hover { color: var(--accent); background: var(--soft); }
+    .stepper button:hover:not(:disabled) { color: var(--accent); background: var(--soft); }
     .stepper output {
-      min-width: 2.3em;
+      min-width: 2.2em;
       text-align: center;
       font-variant-numeric: tabular-nums;
-      font-size: .82rem;
+      font-size: .8rem;
       font-weight: 700;
     }
+
     .list li.editing {
+      display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       background: var(--soft);
-      padding: 10px;
-      border-radius: 8px;
+      padding: 12px;
+      border-radius: 10px;
       border: 1px solid var(--accent);
     }
     .list li.editing input, .list li.editing select {
-      padding: 5px 8px;
+      padding: 6px 9px;
       font-size: .85rem;
     }
     .list li.editing .e-name, .list li.editing .e-memo { flex: 1 1 100%; }
     .list li.editing .e-actions {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       margin-left: auto;
     }
-    .list li.editing .e-actions button {
-      color: var(--ink);
-      border-color: var(--line);
-      background: var(--panel-solid);
-      padding: 4px 12px;
-    }
-    .list li.editing .e-actions button.primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-ink);
-    }
+
     .toast {
       font-size: .84rem;
       font-weight: 700;
       color: var(--ok);
-      padding: 7px 12px;
+      padding: 8px 14px;
       background: var(--soft);
       border: 1px solid var(--line);
       border-radius: 8px;
@@ -567,24 +596,24 @@
     }
     .prompt-box {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: .8rem;
-      line-height: 1.55;
+      font-size: .82rem;
+      line-height: 1.6;
       background: var(--input-bg);
       border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px;
-      max-height: 340px;
+      border-radius: 10px;
+      padding: 14px;
+      max-height: 400px;
     }
-    details {
+    details.accordion {
       background: var(--input-bg);
       border: 1px solid var(--line-soft);
-      border-radius: 8px;
-      padding: 8px 12px;
+      border-radius: 10px;
+      padding: 10px 14px;
     }
-    details summary {
+    details.accordion summary {
       cursor: pointer;
       font-weight: 700;
-      font-size: .88rem;
+      font-size: .9rem;
       color: var(--accent);
     }
     .backup-bar {
@@ -606,11 +635,11 @@
   <header>
     <div class="title-group">
       <span class="eyebrow">GRANBLUE FANTASY ROSTER &amp; LOGBOOK</span>
-      <h1>グラブル編成ノート<small>手持ち297件を管理し、Gemini用の編成相談プロンプトを作成する</small></h1>
+      <h1>グラブル編成ノート<small>手持ちデータを整理し、AI用の編成相談プロンプトを作成する</small></h1>
     </div>
     <div class="header-meta">
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">☀️ 蒼空モード</button>
-      <span class="store-state" id="storeState">ブラウザに保存済み</span>
+      <span class="store-state" id="storeState">読み込み中...</span>
     </div>
   </header>
 
@@ -619,88 +648,102 @@
     <a href="#advice" id="tabAdvice">編成相談プロンプト作成</a>
   </nav>
 
-  <!-- 手持ちタブ -->
+  <!-- 手持ち一覧・管理タブ -->
   <div id="viewRoster" style="display:flex;flex-direction:column;gap:18px">
+    <!-- メイン：手持ち一覧（一番上に配置してすぐ見られるように改善） -->
     <section class="panel">
-      <h2>手持ちを追加</h2>
-      <p>名前だけでも登録できます。凸数やスキルレベル・評価メモは後から一覧の名前をタップして編集できます。</p>
-      <div class="row">
-        <div class="field"><label for="addKind">種類</label>
-          <select id="addKind">
-            <option value="chars">キャラ</option>
-            <option value="weapons">武器</option>
-            <option value="summons">召喚石</option>
-            <option value="jobs">ジョブ</option>
-          </select>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2>手持ち一覧</h2>
+        <div class="field" style="min-width:250px;flex:0 1 320px">
+          <input id="searchBox" type="search" placeholder="名前・メモ・アビ詳細で検索...">
         </div>
-        <div class="field" id="addElField"><label for="addEl">属性</label>
-          <select id="addEl"></select>
-        </div>
-        <div class="field" id="addWtField" hidden><label for="addWt">武器種</label>
-          <select id="addWt"></select>
-        </div>
-        <div class="field" id="addFavField" hidden><label for="addFav1">得意武器</label>
-          <span style="display:flex;gap:4px">
-            <select id="addFav1"></select>
-            <select id="addFav2" aria-label="得意武器（2つ目）"></select>
-          </span>
-        </div>
-        <div class="field grow"><label for="addName">名前</label><input id="addName" placeholder="例：ナルメア"></div>
-        <div class="field" id="addCountField" hidden><label for="addCount">本数</label><input id="addCount" type="number" min="1" max="99" value="1" style="width:5em"></div>
-        <div class="field grow"><label for="addMemo">メモ（任意）</label><input id="addMemo" placeholder="例：最終済み／4凸／SLv15"></div>
-        <button class="primary" id="addBtn">追加</button>
       </div>
 
-      <details>
-        <summary>まとめて追加（1行に1つ）</summary>
-        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
-          <p class="hint">「名前 属性 武器種 メモ」の順で書けます。属性は 火・水・土・風・光・闇、武器種は 剣・短剣・槍・斧・杖・銃・格闘・弓・楽器・刀 のどれか（キャラなら得意武器を2つまで）。例：<br>黒騎士 闇 剣 最終済み<br>永遠拒絶の槍 風 槍 5凸</p>
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">表示種別：</span>
+          <div class="seg" id="kindSeg" aria-label="種類で絞り込み"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">属性：</span>
+          <div class="seg" id="filterSeg" aria-label="属性で絞り込み"></div>
+        </div>
+        <div class="filter-row">
+          <span class="filter-label">武器種：</span>
+          <div class="seg small" id="wtSeg" aria-label="武器種で絞り込み"></div>
+        </div>
+      </div>
+
+      <div class="lists" id="lists"></div>
+    </section>
+
+    <!-- サブ：手持ちの追加・JSON同期・バックアップ -->
+    <section class="panel">
+      <h2>データの同期・バックアップ・手動追加</h2>
+      <div class="backup-bar" style="border-top:none;padding-top:0">
+        <button type="button" class="small primary" id="syncJsonBtn" title="同じリポジトリのgbf-roster-all.jsonを読み込む">GitHub JSONと最新同期</button>
+        <button type="button" class="small" id="exportBtn">JSON書き出し（バックアップ）</button>
+        <button type="button" class="small" id="importFileBtn">JSONファイル読み込み</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+        <button type="button" class="small ghost" id="resetInitialBtn" style="margin-left:auto">初期データに戻す</button>
+      </div>
+      <div id="backupMsg" class="toast" hidden></div>
+
+      <details class="accordion">
+        <summary>＋ 手持ちを手動で追加する（1件追加・まとめて追加）</summary>
+        <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px">
           <div class="row">
-            <div class="field"><label for="bulkKind">種類</label>
-              <select id="bulkKind">
+            <div class="field"><label for="addKind">種類</label>
+              <select id="addKind">
                 <option value="chars">キャラ</option>
                 <option value="weapons">武器</option>
                 <option value="summons">召喚石</option>
                 <option value="jobs">ジョブ</option>
               </select>
             </div>
+            <div class="field" id="addElField"><label for="addEl">属性</label>
+              <select id="addEl"></select>
+            </div>
+            <div class="field" id="addWtField" hidden><label for="addWt">武器種</label>
+              <select id="addWt"></select>
+            </div>
+            <div class="field" id="addFavField" hidden><label for="addFav1">得意武器</label>
+              <span style="display:flex;gap:4px">
+                <select id="addFav1"></select>
+                <select id="addFav2" aria-label="得意武器（2つ目）"></select>
+              </span>
+            </div>
+            <div class="field grow"><label for="addName">名前</label><input id="addName" placeholder="例：ナルメア"></div>
+            <div class="field" id="addCountField" hidden><label for="addCount">本数</label><input id="addCount" type="number" min="1" max="99" value="1" style="width:5em"></div>
+            <div class="field grow"><label for="addMemo">メモ（任意）</label><input id="addMemo" placeholder="例：最終済み／4凸／SLv15"></div>
+            <button class="primary" id="addBtn">追加</button>
           </div>
-          <textarea id="bulkText" rows="5" placeholder="ここに1行ずつ入力して「まとめて追加」を押してください"></textarea>
-          <div class="row"><button id="bulkBtn">まとめて追加</button></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)">
+            <p class="hint">まとめて追加（1行に1つ：「名前 属性 武器種 メモ」の順）</p>
+            <div class="row">
+              <div class="field"><label for="bulkKind">種類</label>
+                <select id="bulkKind">
+                  <option value="chars">キャラ</option>
+                  <option value="weapons">武器</option>
+                  <option value="summons">召喚石</option>
+                  <option value="jobs">ジョブ</option>
+                </select>
+              </div>
+            </div>
+            <textarea id="bulkText" rows="4" placeholder="黒騎士 闇 剣 最終済み&#10;永遠拒絶の槍 風 槍 5凸"></textarea>
+            <div class="row"><button id="bulkBtn">まとめて追加</button></div>
+          </div>
         </div>
       </details>
-
-      <div class="backup-bar">
-        <button type="button" class="small" id="exportBtn">JSON書き出し（バックアップ）</button>
-        <button type="button" class="small" id="importFileBtn">JSON読み込み（復元）</button>
-        <input type="file" id="importFileInput" accept=".json,application/json" hidden>
-        <button type="button" class="small" id="syncJsonBtn" title="同じフォルダにあるgbf-roster-all.jsonを再読み込み">最新JSON同期</button>
-        <button type="button" class="small ghost" id="resetInitialBtn" style="margin-left:auto">初期データ(297件)に戻す</button>
-      </div>
-      <div id="backupMsg" class="toast" hidden></div>
-    </section>
-
-    <section class="panel">
-      <div class="row" style="justify-content:space-between;align-items:center">
-        <h2>手持ち一覧</h2>
-        <div class="field" style="min-width:210px">
-          <input id="searchBox" type="search" placeholder="名前・メモ・アビ詳細で検索">
-        </div>
-      </div>
-      <div class="filters">
-        <div class="seg" id="filterSeg" aria-label="属性で絞り込み"></div>
-        <div class="seg small" id="wtSeg" aria-label="武器種で絞り込み"></div>
-        <p class="hint">武器種で絞ると、その武器種の武器・それが得意なキャラ・それを持てるジョブが表示されます。</p>
-      </div>
-      <div class="lists" id="lists"></div>
     </section>
   </div>
 
   <!-- 編成相談プロンプト作成タブ -->
   <div id="viewAdvice" hidden style="display:flex;flex-direction:column;gap:18px">
     <section class="panel">
-      <h2>どこで使う編成？（Gemini相談用プロンプト作成）</h2>
-      <p>属性と条件を選ぶと、登録済みの手持ちデータ（該当属性のキャラ・武器＋全召喚石・全ジョブ）を自動抽出した相談用プロンプトを作成します。</p>
+      <h2>AI編成相談用プロンプト作成</h2>
+      <p>属性と条件を選ぶと、手持ちデータ（該当属性のキャラ・武器＋全召喚石・全ジョブの詳細性能）を自動抽出したプロンプトを作成します。</p>
       <div class="field"><label>属性</label><div class="seg" id="advEl"></div></div>
       <div class="row">
         <div class="field grow"><label for="advTarget">相手・コンテンツ</label><input id="advTarget" placeholder="例：風古戦場 HELL 150／マグナII（メタトロン・アバター）／六竜"></div>
@@ -735,14 +778,14 @@
         </div>
       </div>
       <div id="copyStatus" class="toast" hidden></div>
-      <textarea id="promptPreview" class="prompt-box" rows="14" readonly></textarea>
+      <textarea id="promptPreview" class="prompt-box" rows="16" readonly></textarea>
     </section>
   </div>
 </div>
 
 <script>
 (() => {
-  const LS_KEY = "gbf_roster_note_v3";
+  const LS_KEY = "gbf_roster_note_v4";
   const THEME_KEY = "gbf_roster_theme_v1";
   const REF_KEY = "gbf_roster_ref_v1";
   const REF_MAX = 8000;
@@ -756,7 +799,7 @@
     jobs: "ジョブ"
   };
 
-  // テーマ切り替え初期化
+  // テーマ切り替え
   const rootEl = document.documentElement;
   const themeBtn = document.getElementById("themeToggle");
   function applyTheme(t) {
@@ -770,408 +813,29 @@
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
   }
   try {
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    applyTheme(savedTheme === "dark" ? "dark" : "light");
+    applyTheme(localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light");
   } catch (e) {
     applyTheme("light");
   }
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
-      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
+      applyTheme(rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark");
     });
   }
 
-  // 初期データ（ユーザー提供の297件：キャラ107・武器88・召喚石48・ジョブ54 ＋ 火属性キャラ全17件のdetail完備）
+  // フォールバック用初期データ
   const INITIAL_DATA = {
     chars: [
-      // 火 (17) + 不明 (1)
-      {
-        id: "c001", name: "チチリ", el: "火", fav: ["斧"],
-        memo: "四聖｜アビダメ頻度の高いアタッカー（評価9.5）。奥義でスロウ＋味方全体回復、敵のCT技・通常攻撃を妨害するデバフ。編成で火マグナの加護UP",
-        detail: "【奥義】南方朱雀・翼宿：火属性ダメージ(特大)＋スロウ＋味方全体のHP回復。\n【1アビ】4回火属性ダメージ＋自分のアビ与ダメUP/被ダメ時反撃付与。\n【2アビ】火属性ダメージ＋味方全体にバリア・再生など耐久支援。\n【3アビ】使用間隔12T：敵に『圧伏』効果(CT技と通常攻撃を阻害)＋最大CT増加。\n【サポアビ1】赤き火炎の鉞：敵対心UP・アビ与ダメ10%UP。被ダメ時に4回火属性ダメージ(倍率3.0/上限約6万)＋自分の奥義ゲージ15%UP。\n【サポアビ2】祝融を司る者：サブメンバー時も含め、スキル『機炎方陣』の効果が10%UP（ミカエルのサポアビと共存可能）。"
-      },
-      {
-        id: "c002", name: "ワムデュス", el: "火", fav: ["杖", "斧"],
-        memo: "クリスマス｜通常攻撃の火力が高いアタッカー（評価9.9・火5位）。HP6万以上で開幕からランダム4ヒット。中期戦以降は全体に確定TAと与ダメバフ",
-        detail: "【奥義】スノウファン：火属性ダメージ(4.5倍)＋火属性キャラに火属性10%追撃(4T)＋3アビのCT1T短縮。\n【1アビ】イノセントフェアリー(CT5)：自分に通常攻撃与ダメ20%UP(天司枠加算)・確定TA・通常攻撃1回毎にランダムターゲット4ヒット(1T/消去不可)。\n【2アビ】パラリティック・スパークル(CT6)：敵に6回火属性ダメ＋火属性防御10%DOWN(累積最大40%)＋感電Lv+1。\n【3アビ】ホワイトフォール：火属性キャラに通常攻撃与ダメ20%UP・火属性攻撃30%UP・確定TA(各3T)＋与ダメ上昇(最大10万/2T)。\n【サポアビ1】『碧』の聖夜：奥義ゲージ上昇量35%DOWN。通常攻撃毎にランダム2ヒット、TA発動時に2アビ自動発動。バトル開始時に自分の最大HP60000以上で1アビ自動発動。\n【サポアビ2】いっぱいの贈り物：味方全体でタゲ中の敵に40回以上攻撃を与えたT終了時、自分の『碧』の祝福Lv+1(最大3)＋火属性キャラに別枠攻撃6%UP(累積最大30%)。"
-      },
-      {
-        id: "c003", name: "パーシヴァル", el: "火", fav: ["剣"],
-        memo: "リミテッド｜火最強クラス（評価10・火1位）。追撃付きツープラ、奥義倍率極大で奥義軸周回に強い。2アビで敵の属性ダメージを1ターン0に（高難度で有用）",
-        detail: "【奥義】ローエン・ヴォルフ：火属性極大ダメージ＋自分の1アビ即時使用可能＋火属性キャラに火属性攻撃UP。\n【1アビ】ツェアライセン：敵に多段火属性ダメージ＋火傷Lv上昇＋自分の奥義ゲージ20%UP（敵の火傷Lv5以上で2回発動）。\n【2アビ】マハト：敵全体に1ターンの間、属性ダメージを0にする被ダメ無効(1T)＋弱体効果付与（高難度の特殊技対策に有効）。\n【3アビ】王者の行進：自分と味方全体がターン経過なしで通常攻撃を実行（疑似ツープラトン）＋火属性追撃(特殊C枠)＋燦炎効果。\n【サポアビ1】王たる所以：火傷Lvに応じた自己強化・通常攻撃時追加効果。\n【サポアビ2】紅蓮の覇道：バトル開始時・特定条件での火力・連撃・上限強化。"
-      },
-      {
-        id: "c004", name: "ミカエル", el: "火", fav: ["剣"],
-        memo: "リミテッド｜バッファー（評価9.5）。編成で加護20%UP。2アビ（間隔12T）で火キャラ全員に追撃・奥義性能UP。奥義の即発動/再発動、ディスペルとスロウ連発。中長期のフルオートで強い",
-        detail: "【奥義】エターナル・フレイム：火属性ダメージ(特大)＋自分のアビリティ再使用間隔短縮・奥義性能強化。\n【1アビ】スロウ＋ディスペル効果付きの火属性ダメージ（高頻度で敵の強化効果とCTを遅延）。\n【2アビ】使用間隔12T：火属性キャラ全員に独自枠の火属性追撃＋奥義ダメージ/上限UP（3回被ダメまで持続）。\n【3アビ】火属性キャラ単体または全体の奥義ゲージ大幅UP・奥義即発動/再発動支援。\n【サポアビ1】四大天司の加護：サブや戦闘不能時でも有効。スキル『火』『業火』『紅蓮』『機炎方陣』の効果量を20%引き上げる。\n【サポアビ2】紅蓮の裁き：味方の奥義やアビリティに応じた追加効果・火力支援。"
-      },
-      {
-        id: "c005", name: "サテュロス", el: "火", fav: ["杖", "剣"],
-        memo: "耐久サポーター兼弱体役（評価9.5）。火では貴重な攻防DOWN持ちでフルオート・高難度向け。星晶獣キャラ3人編成で確定TAのアタッカーにもなる",
-        detail: "【奥義】フェルトロナン：火属性ダメージ(4.5倍)＋自分にトゥインクル+2＋敵の全攻撃回避(1回)。\n【1アビ】アン・トゥールナン(CT6)：敵全体に3倍火属性ダメ＋攻防5%DOWN(累積最大40%)。トゥインクル数で発動回数UP(1+トゥインクル数/最大6回)。\n【2アビ】イノセント・ハート(CT4)：自分のHP20%回復(最大2000)＋弱体効果2T短縮（トゥインクル1消費で全体化）。\n【3アビ】アン・ナヴァン(CT6)：自分にかばう(1T)。トゥインクル1消費で風属性ダメ80%軽減(1T)追加。\n【サポアビ1】星の踊り子：開始時トゥインクル+3(最大5)。敵特殊技時に2アビ自動発動＋3アビ即時使用可能。\n【サポアビ2】星トモのキズナ：サブ含むPTの『星晶獣』キャラ数に応じて強化（1人:別枠攻撃30%UP / 2人:防御100%UP / 3人:確定TA / 4人:回避率UP / 5人:回復性能20%UP）。"
-      },
-      {
-        id: "c006", name: "ラヴィリタ", el: "火", fav: ["剣", "銃"],
-        memo: "通常攻撃軸のバッファー（評価9.0）。選択アビで攻撃系バフの固有Lvを上げる。フルオートA、短期周回・高難度B",
-        detail: "【奥義】アーケイン・ブレイダンス：火属性ダメージ(4.5倍)＋火キャラの火属性攻撃20%UP(4T)＋自分にカピターレ+2(最大5)。\n【1アビ】ターリオ・エッフィチェンテ(CT5)：5回火属性ダメ＋スロウ＋自分の与ダメ最大1万上昇(累積最大5万)。\n【2アビ】グラナータ・デル・オスクリタ：敵全体に3倍ダメ＋火キャラにランダム強化(吸収/カウンター/与ダメ上昇)or敵全体にランダム弱体(攻DOWN/防DOWN/命中DOWN)。メルカンテLvに応じ最大6回発動。\n【3アビ】魔道具選択(CT10)：『俊敏の懐中時計』(火キャラDA100%/TA30%UP・20%追撃3T、カピターレ5消費で自分再攻撃1T) または 『怪力の腕輪』(火キャラクリ確率UP・ダメ上限10%UP・通常与ダメ10%UP3T、カピターレ5消費で自分攻撃大幅UP1T)。\n【サポアビ1】「ルピ座」の輝き：開始時カピターレ+3、自分TA時+1。カピターレ5消費したターン中、通常攻撃時に1アビ発動。\n【サポアビ2】非凡なる商才：火キャラが累計TA4回毎にメルカンテLv+1(最大5：攻撃30%UP→防御30%UP→上限10%UP→通常与ダメ20%UP→開始時カピターレ5ならランダム魔道具自動発動)。"
-      },
-      {
-        id: "c007", name: "ユエル", el: "火", fav: ["刀"],
-        memo: "デフォルト｜万能サポート（評価9.5）。強化と回復、全体追撃・連撃UP。永続の自己強化でアタッカーもこなす。※リミテッド版ユエルとは別キャラ",
-        detail: "【奥義】紅之舞・融月(最終後)：火属性ダメージ(5.0倍)＋自分にダメ上限15%UP(4T)＋回復性能50%UP(累積最大100%/永続・消去不可)。\n【1アビ】紅蓮++(CT6)：敵全体に火属性ダメ＋狐火効果(3T/通常攻撃阻害約30%・毎Tスリップ)＋味方全体にDA30%/TA15%UP・火属性20%追撃(3T)。\n【2アビ】燕返し++(CT6)：4回火属性ダメ＋自分に累積別枠攻撃20%UP(最大60%)・累積DA/TA/回避UP（狐火状態の敵に2回発動）。\n【3アビ】迎暁の儀(CT6)：味方全体のHP20%回復(最大1500/奥義累積で最大3000)＋弱体効果1つ回復。\n【4アビ】参之舞・燼花(CT6)：自分に確定TA(1T)＋2回行動(1T)。\n【サポアビ】融月：狐火状態の敵に対して味方全体の与ダメージ上昇(最大3万加算)。"
-      },
-      {
-        id: "c008", name: "シヴァ", el: "火", fav: ["槍", "杖"],
-        memo: "リミテッド｜長期戦アタッカー（評価9.5）。1アビの『悪滅の炎』は永続・消去不可で攻防DOWN無効の敵にも有効。4アビは約10ターン後に味方のHPと弱体を全回復。長期戦・フルオート向け",
-        detail: "【奥義】悪滅の雷霆：火属性特大ダメージ＋自分に攻撃大幅UP(50%/1T)＋アビCT1T短縮＋第三の目開眼(次奥義が190%UP/上限90%UP・破導Lv+2の『パーシュパターストラ』に変化)。\n【1アビ】悪滅の炎：8倍火属性ダメ＋永続・消去不可の『悪滅の炎』(毎Tスリップ・攻防10%DOWN)＋火傷Lv+1（チャンドラ中2回発動）。\n【2アビ】味方全体に炎の導き(5T/消去不可：別枠攻撃15%UP・ダメ上限10%UP・被ダメ20%軽減)。\n【3アビ】味方全体にカウンター(2回/2T)＋ヴィブーティ(2T/消去不可：TA100%UP・風ダメ20%軽減)。\n【4アビ】破導Lv10で使用可能(再使用不可)：敵全体に10回火ダメ＋味方全体のHP・弱体全回復＋自分に永続の『チャンドラ』(火50%追撃・毎Tゲージ10%UP・アビCT3T短縮)。\n【サポアビ】破壊の舞踏／崇拝の尊神：奥義ゲージ上昇量35%DOWN・通常与ダメ15%UP。奥義とTA時に破導Lv+1(最大10)。火属性攻撃UP中の味方のダメ上限UP。"
-      },
-      {
-        id: "c009", name: "エッセル", el: "火", fav: ["銃"],
-        memo: "十天衆　未最終｜加入・最終ともS評価。トレハンLv9まで上がり、サブにいるだけでドロップ率UP。最終上限解放には十狼雷系の天星器が10本必要",
-        detail: "【奥義】ダンス・クレマシオン：火属性ダメージ(特大)＋味方全体の奥義ゲージ10%UP。\n【1アビ】インテンスバレット：敵に火属性ダメージ＋トレハン効果（Lv80で確定成功・2回発動）。\n【2アビ】ラストオーダー：自分に攻撃大幅UP(ブレイク時のみ/1回)＋敵に強襲効果(ブレイク扱い)。\n【3アビ】スターダスト：敵にランダム多段火属性ダメージ（トレハンLvに応じて攻撃回数UP・最大10回）。\n【サポアビ1】魔弾の射手：サブメンバー時でもアイテムドロップ率UP（未最終5%/最終10%）。\n【サポアビ2】十狼の輝き：トレハンLvに応じて自分の攻撃UP・アビ性能UP。"
-      },
-      {
-        id: "c010", name: "紅月カレン", el: "火", fav: ["格闘"],
-        memo: "コラボ｜自己強化型アタッカー（評価8.0）。毎ターン『輻射波動Lv』が上がり強くなる。グラビティ・暗闇・連撃率DOWNを付与。周回・高難度・フルオートいずれもC評価",
-        detail: "【奥義】輻射波動機構・最大出力：火属性特大ダメージ(輻射波動Lvに応じ最大ダメ100%/上限80%UP)＋自分の防御30%DOWN(3T/回復不可)＋輻射波動Lvリセット。\n【1アビ】43mmグレネードランチャー(CT6)：火属性ダメージ＋敵の最大CT増加(グラビティ/基本成功率100%)。\n【2アビ】チャフスモーク(CT7)：敵全体に暗闇＋連続攻撃確率DOWN。\n【3アビ】紅の闘志(CT7)：自分に火属性攻撃50%UP・クリティカル確率UP(3T)＋輻射波動Lv+1。\n【サポアビ1】人型自在戦闘装甲騎：最大HP15%UP・防御10%UP・奥義ゲージ上昇量25%DOWN。\n【サポアビ2】黒の騎士団 零番隊隊長：毎ターン輻射波動Lv上昇(最大5)。Lvに応じて与ダメ上昇(最大3万)＋火属性追撃(最大30%)。"
-      },
-      {
-        id: "c011", name: "コロッサス", el: "火", fav: ["剣", "斧"],
-        memo: "奥義アタッカー（評価8.5）。自分から戦闘不能になれる（フルオートでは4ターン目に退場する運用が前提）。短期周回・フルオートB、高難度D",
-        detail: "【奥義】フォースグラウンド：火属性極大ダメージ(12.5倍/上限約337万)＋強化効果2つ無効化（※奥義ゲージ200%時のみ発動可能）。\n【1アビ】絶閃(CT1)：最大HPの30%を消費して5倍火属性ダメ＋自分の奥義ゲージ200%UP。\n【2アビ】シェルター：敵全体に3倍火属性ダメ＋自分に防御1000%UP(3T)。\n【3アビ】ヒートLv5時のみ使用可能(CT10)：スタンバイモード移行＋弱体全回復＋奥義ゲージ200%UP。\n【サポアビ1】炎熱の機甲：奥義ゲージ最大値200。毎ターンヒートLv+1(最大5)で別枠攻撃UP(最大50%)・防御DOWN。\n【サポアビ2】使命の鋼：スタンバイモードでターン終了時、敵全体に7倍火ダメ＋灼熱＋味方に火攻撃30%UP(3T)を付与して自分が戦闘不能になる（賢者正位置の起点に最適）。"
-      },
-      {
-        id: "c012", name: "シルフ", el: "火", fav: ["杖"],
-        memo: "高難度向けサポート（評価9.0）。奥義でスロウ、1アビで味方単体の防御を永続強化。フルオートや短期周回では活かしにくい",
-        detail: "【奥義】ミスティ・フラッター：火属性ダメージ(特大)＋スロウ＋自分の強化アビリティ再使用間隔1T短縮。\n【1アビ】霊蝶の祝福：自分を除く味方単体に永続・消去不可の『霊蝶の祝福』(防御UP・ブロック・弱体耐性100%UP)。\n【2アビ】フェアリー・ブレス：自分を除く味方単体の奥義即時発動可能＋奥義ダメ/上限UP。\n【3アビ】味方全体のHP回復・弱体対策・耐久支援。\n【サポアビ1】精霊の導き：『霊蝶の祝福』効果中の味方が奥義発動時、自分の強化アビCTを1T短縮。\n【サポアビ2】蝶の舞う森：『霊蝶の祝福』が付与された味方の人数に応じて、火属性キャラの奥義ダメージ・奥義上限UP。"
-      },
-      {
-        id: "c013", name: "アンダーソン", el: "火", fav: ["槍", "斧"],
-        memo: "通常攻撃後にアビで高倍率の追撃を入れるアタッカー（評価9.0）。全体かばう＋被ダメ時反撃で盾役も兼ねる。短期周回A、高難度・フルオートB",
-        detail: "【奥義】シュヴァルツ・ヴェルファー：火属性ダメージ(4.5倍)＋強化効果1つ無効化(ディスペル)＋自分のHP回復(最大2000)。\n【1アビ】モルゲンレーテ(CT6)：8倍火属性ダメ(上限約73万)＋自分の奥義ゲージ30%UP。\n【2アビ】ロヤリテート・ヘルツ(CT8)：自分に通常攻撃与ダメ30%UP(天司枠加算)・確定TA(1T)＋ターン経過なしで通常攻撃を実行。\n【3アビ】シュラーフェン・シルト(CT8)：自分に全体かばう(1T)＋防御1000%UP(3T)＋2.5倍カウンター(被ダメ/5回/3T)。\n【サポアビ1】剛槍連破：通常攻撃で奥義ゲージが上昇しないが、通常攻撃後に1アビが自動発動。\n【サポアビ2】漆黒の義将：敵から受ける風属性ダメージの最大値を5000に固定。被ダメ時に自分の強化アビCTを1T短縮。"
-      },
-      {
-        id: "c014", name: "サビルバラ", el: "火", fav: ["刀"],
-        memo: "奥義ゲージ200%のアタッカー（評価9.6・火12位）。剣豪の奥義軸で優秀。チェインバースト時に味方全体を強化し、刀キャラも支援",
-        detail: "【奥義】清華転生：火属性ダメージ(特大)＋敵に連続攻撃DOWN(累積)＋火属性キャラに風属性ダメージカット。\n【1アビ】絶妖刃：自分に防御UP・奥義ゲージ上昇量UP・奥義時追加ダメ・奥義性能UP。\n【2アビ】自分の奥義ゲージ100%UP＋奥義再発動(1回)効果（奥義ゲージ最大値200と合わせて2連続奥義が可能）。\n【3アビ】怨念断ち(CT8)：ディスペル＋火属性キャラの奥義ゲージUP＋得意武器『刀』の火属性キャラに確定TA(1回)。\n【サポアビ1】侍の矜持：奥義ゲージ最大値200。火属性チェインバースト発生時、チェイン数に応じた攻防UP・連撃率UPを味方に付与。\n【サポアビ2】二刀の極み：自分が1ターンに2回以上奥義発動したターン終了時、3アビが即時使用可能。"
-      },
-      {
-        id: "c015", name: "ゼタ", el: "火", fav: ["槍"],
-        memo: "リミテッド｜火最強クラス（評価10・火2位）。2種の追撃で攻撃回数が多く、TA3回ごとに強力な火属性アビダメ。フルオート・短期どちらも可。奥義ゲージを減らす敵はやや苦手",
-        detail: "【奥義】プロミネンス・リバース：火属性極大ダメージ(12.5倍/上限290万)＋自分の奥義ゲージ30%UP＋火キャラ被ダメ2000減少(1T)。アルベス・フェルマーレ状態時、奥義ダメ特殊上限30%UP（※ゲージ200%時のみ発動可能）。\n【1アビ】フュリアス・レゾネイト(CT8)：自分に高揚(10%)＋真紅の闘志(5T/消去不可)。T開始時のゲージ消費量に応じ効果追加(10%:確定TA / 20%:火50%追撃 / 30%:通常攻撃時攻防10%DOWN累積 / 40%:通常攻撃時ディスペル)。\n【2アビ】ブラスト・マイティ・ロア(CT8)：4倍火ダメ＋累積別枠攻撃・防御UP。閃炎Lvに応じ最大6回ダメ＋弱体回復・幻影・バリア・ディスガ・再攻撃追加。\n【3アビ】アルベス・プレリュード／アロウズ・オブ・アルベス(CT7)：必中の『アルベス・フェルマーレ』(5T)付与。ゲージ100%以上で変化し、3回ダメ＋自分に攻撃大幅UP(230%/1回)追加。\n【サポアビ1】アルベスの再醒：奥義ゲージ最大値200・開始時100%。T終了時にゲージ100%以上なら火30%追撃(1回)＋アビCT1T短縮。\n【サポアビ2】シリウス・ライト：火キャラが累計TA3回毎に12倍火ダメ＋自分ゲージ20%UP＋閃炎Lv+1(最大5/別枠攻撃最大20%UP)。"
-      },
-      {
-        id: "c016", name: "フェニー", el: "火", fav: ["杖"],
-        memo: "リミテッド｜サポートが豊富な万能キャラ（評価9.8・火6位）。高難度・フルオートS、短期周回B。復活後に真価を発揮する",
-        detail: "【奥義】シャラーラ・ハラーラ：火属性極大ダメージ(12.5倍/上限約290万)＋火キャラに火属性10%追撃(4T)＋自分HP20%消費（神秘の光焔中はHP消費なし＋6倍火ダメ追加）。\n【1アビ】マスダル・ショーラ(CT7)：自分に天陽の種火効果（強化時は効果が全体化・効果時間延長）。\n【2アビ】リーシュ・ヤフタレク(CT6)：敵全体に火属性ダメ＋火キャラのHP回復＋弱体効果2T短縮（強化時はダメ性能UP＋ディスペル追加）。\n【3アビ】シャムス・ヤハーミ(CT7)：自分に全体かばう＋被弾時反撃ダメ・攻撃DOWN・火傷Lv+1（強化時は不死身＋攻撃大幅UP追加）。\n【サポアビ1】不死鳥の再生：戦闘不能時に1度だけ自動復活し『神秘の光焔』付与（火追撃・回復性能UP・防御大幅UP・5T毎にHP/弱体全回復＆奥義即発動・全アビと奥義強化）。\n【サポアビ2】巡り合いし幸せ：ターン終了時に瀕死または最大HPの25%以上のダメージを受けた味方がいる場合、2アビ自動発動。"
-      },
-      {
-        id: "c017", name: "ルリア", el: "不明", fav: ["格闘"],
-        memo: "SSR　全属性｜SSR版の詳しい性能は調べきれず（要確認）。参考：SR版ルリアは全属性の奥義アタッカーで、1ターンに2回召喚できる"
-      },
-      {
-        id: "c018", name: "ユーステス", el: "火", fav: ["銃", "短剣"],
-        memo: "浴衣｜火属性（評価9.5）。1アビで6ヒットのダメージ＋味方全体の奥義ゲージ20%UP。奥義でアビ再使用間隔を1ターン短縮。チェインバーストで充填Lvが上がり強化",
-        detail: "【奥義】イロトゥリトゥース：火属性ダメージ(4.5倍)＋自分のアビリティ再使用間隔1T短縮。\n【1アビ】ファイア・イット・アップ(CT6)：6回火属性ダメ＋被ダメージ上昇(最大3万/2T)＋感電Lv+1＋火キャラの奥義ゲージ20%UP。\n【2アビ】ヘヴィ・ガンズ・バースト(CT6)：敵全体に4倍火属性ダメ＋ランダム弱体2種付与（充填Lv10時、1ターンに連続2回使用可能）。\n【3アビ】ウェイク・ミー・アップ(CT10)：自分と火主人公に消去不可の強化(3T：奥義ダメ50%UP・上限30%UP・特殊上限UP・奥義時3倍追加ダメ)＋奥義ゲージ100%UP（充填Lv10時、奥義再発動1回追加）。\n【サポアビ1】華やかな平穏：火属性CB発生時、自分と主人公が共に奥義発動していたら充填Lv+1(最大10/オバチェ時+2)。Lvに応じ自分と主人公のアビ性能・アビ与ダメ・奥義上昇量UP。\n【サポアビ2】宵狼の火砲：CB『プロミネンスフレア』(4チェイン以上)発生したT終了時、敵全体に8倍火属性ダメ（充填Lv10時2回発動）。"
-      },
-      // 風 (29)
-      { id: "c019", name: "レナ", el: "風", fav: ["杖"], memo: "花創の術師　最終済（Lv100）｜回復タイプ・杖得意（評価8.5）。味方の復活もできる回復役。2アビで全体回復＋再生、クリアの間隔が短い。高難度・フルオートB、短期周回D。※土属性のレナとは別キャラ" },
-      { id: "c020", name: "ユリウス", el: "風", fav: ["剣", "杖"], memo: "決意の知爵　最終済（Lv100）｜特殊タイプ・剣/杖得意（評価9.0）。奥義ゲージを使って弱体を何度も撃てるサポート。ディスペルやCT吸収も。高難度A、短期周回・フルオートC。※水着ユリウスとは別キャラ" },
-      { id: "c021", name: "グリームニル", el: "風", fav: ["槍", "杖"], memo: "リミテッド　最終済（Lv100）｜バランスタイプ・槍/杖得意（評価9.5）。豊富な防御バフで味方全体を守る長期戦キャラ（ブロックなど）。長期戦で全体の攻撃も大きく上げる。※バレンタイン版とは別" },
-      { id: "c022", name: "メーテラ", el: "風", fav: ["弓"], memo: "天稟の射手　未最終（Lv68/80）｜バランスタイプ・弓得意（評価8.0）。多彩なデバフで補助するサポート。最終上限解放で開幕から2連射などが強化" },
-      { id: "c023", name: "カルメリーナ", el: "風", fav: ["短剣"], memo: "円月の跳姫　未最終（Lv74/80）｜特殊タイプ・短剣得意・ドラフ。評価・性能の詳細は要確認" },
-      { id: "c024", name: "メリッサベル", el: "風", fav: ["剣", "斧"], memo: "髪長姫　未最終（Lv80/80）｜攻撃タイプ・剣/斧得意・ハーヴィン（評価8.5）。全体かばう＋被ダメ80%軽減ができるアビアタッカー。フルオートA、短期周回・高難度B" },
-      { id: "c025", name: "ナルメア", el: "風", fav: ["刀"], memo: "リミテッド（揺らぎの想姫）　Lv80/80｜攻撃タイプ・刀得意。奥義・通常攻撃のどちらでも強い風の最強クラスのアタッカー。クリティカル時に味方全体の上限UP＋追撃。通常攻撃では奥義ゲージが溜まらない。※闇・浴衣など他のナルメアとは別キャラ" },
-      { id: "c026", name: "ネクタル", el: "風", fav: ["刀", "弓"], memo: "廻天連理　Lv80/80｜攻撃タイプ・刀/弓得意（評価8.5）。奥義ゲージを消費して自分を強化するアタッカー。強襲効果で敵を強制ブレイク。短期周回・フルオートB、高難度C。※水ネクタルとは別キャラ" },
-      { id: "c027", name: "フレイ", el: "風", fav: ["剣"], memo: "憂憤の剣　Lv80/80｜攻撃タイプ・剣得意・星晶獣（評価8.5〜9.0）。味方も強化できる短期アタッカー。3アビで風キャラ全体に召喚石フレイと同じバフ（2ターン・1回限り）" },
-      { id: "c028", name: "セレフィラ", el: "風", fav: ["楽器"], memo: "望夢の奏者　Lv80/80｜特殊タイプ・楽器得意・エルーン（評価8.5）。防御DOWN持ちで、使うたびに強くなる強化弱体がある長期戦サポート。高難度・フルオートB、短期周回D" },
-      { id: "c029", name: "コッコロ", el: "風", fav: ["槍"], memo: "コラボ（小さなガイド役）　Lv80/80｜バランスタイプ・槍得意（評価8.0）。奥義で味方を支える役。フルオートB、短期周回・高難度C" },
-      { id: "c030", name: "ヴェイン", el: "風", fav: ["槍", "斧"], memo: "ハロウィン（ワンだふるヴォルフ）　Lv68/80｜防御タイプ・槍/斧得意。サブでも効く全体防御UP、カウンター中の追撃が強み。フルオート・高難度のサブ枠向け" },
-      { id: "c031", name: "イーウィヤ", el: "風", fav: ["格闘"], memo: "『翠』の化猫　Lv80/80｜特殊タイプ・格闘得意。性能の詳細は要確認。※リミテッド版イーウィヤとは別キャラ" },
-      { id: "c032", name: "ユグドラシル", el: "風", fav: ["格闘"], memo: "森の導き手　Lv1/80（未育成）｜特殊タイプ・格闘得意・星晶獣。奥義ゲージを増やし奥義の回転を速める補助役。奥義重視の高難度で特に強く、サブでも奥義回転に貢献。※土のユグドラシルとは別キャラ" },
-      { id: "c033", name: "シャルロッテ", el: "風", fav: ["剣"], memo: "リミテッド（蒼き剣と誇りにかけて）　Lv80/80｜防御タイプ・剣得意（評価9.8）。火力・防御・回復をこなす。開幕で風キャラの奥義ゲージ40%UP→風の奥義周回に強い。奥義後にダメアビ発動。防バフ・被ダメ無効など耐久も優秀で長期戦にも強い。※水SSRや水着版とは別キャラ" },
-      { id: "c034", name: "メーテラ", el: "風", fav: ["弓"], memo: "リミテッド（艶麗の射手）　Lv80/80｜攻撃タイプ・弓得意（評価9.6）。アビ軸のアタッカー。通常攻撃後に自動アビダメ、回避時に自動ディスペル＋スロウ、1アビ後に確定TA＋追撃。※通常版メーテラ（天稟の射手）とは別キャラ" },
-      { id: "c035", name: "カグヤ", el: "風", fav: ["杖"], memo: "リミテッド（玲瓏の月姫）　Lv80/80｜特殊タイプ・杖得意・星晶獣（評価9.6・風15位）。長期戦で優秀なバフ・デバフ役。1アビで単体に永続の風攻撃UP・会心など（確定TA持ちの通常攻撃キャラと好相性）。2アビで防御UP・弱体耐性UP。フルオート・高難度向け" },
-      { id: "c036", name: "ミリン", el: "風", fav: ["刀"], memo: "サムライハート　Lv80/80｜攻撃タイプ・刀得意（評価9.6・風7位）。奥義ゲージ200%の奥義軸アタッカー。※SR・光・クリスマス版とは別キャラ" },
-      { id: "c037", name: "カンターテ", el: "風", fav: ["楽器"], memo: "声を追い求める職人　Lv80/80｜攻撃タイプ・楽器得意・エルーン（評価9.0）。デバフ付きダメアビ2種が主体のアビアタッカー。長期戦で強い（調律Lvが上がるのに時間がかかる）。高難度・フルオートA、短期周回C。ジョブはマリアッチと好相性" },
-      { id: "c038", name: "リリィ", el: "風", fav: ["杖"], memo: "春風にのせて　Lv80/80｜回復タイプ・杖得意（評価9.0）。1アビで全体にブロック＋再生。特殊技で2アビが自動発動して回復。高難度・フルオートA、短期周回C。※水のリリィとは別キャラ" },
-      { id: "c039", name: "エイレア", el: "風", fav: ["剣", "刀"], memo: "仁慈の姐御　Lv70/70（3凸・4凸前）｜バランスタイプ・剣/刀得意・エルーン（評価8.5〜9.3）。奥義が強みのアタッカー、強化・弱体もこなす" },
-      { id: "c040", name: "枢木スザク", el: "風", fav: ["剣", "格闘"], memo: "コラボ（白の騎士）　Lv1/40（0凸・未育成）｜攻撃タイプ・剣/格闘得意。コラボイベント産。性能の詳細は要確認" },
-      { id: "c041", name: "星空 凛＆小泉花陽＆西木野真姫", el: "風", fav: ["楽器", "杖"], memo: "コラボ（μ's）　Lv1/40（0凸・未育成）｜回復タイプ・楽器/杖得意。性能の詳細は要確認" },
-      { id: "c042", name: "スタン＆アリーザ", el: "風", fav: ["剣", "格闘"], memo: "勇者と姫君（砂塵に猛るデュオ）　Lv1/40（0凸・未育成）｜攻撃タイプ・剣/格闘得意（評価7.5）。剣脚Lvが上がるほど強くなる長期戦アタッカー、必ず連続攻撃。短期周回・フルオートC、高難度D" },
-      { id: "c043", name: "ショウ", el: "風", fav: ["格闘"], memo: "Reborn King　Lv1/40（0凸・未育成）｜攻撃タイプ・格闘得意。性能の詳細は要確認" },
-      { id: "c044", name: "アリア", el: "風", fav: ["剣"], memo: "新たな王と伴に　Lv1/40（0凸・未育成）｜特殊タイプ・剣得意・エルーン（評価8.0）。味方のアビリティを模倣できる長期戦アタッカー、強めのバフが豊富。※リミテッド版（黄金の騎士）とは別キャラ" },
-      { id: "c045", name: "カロ", el: "風", fav: ["楽器"], memo: "芸術を愛でる者達の隣人　Lv1/40（0凸・未育成）｜バランスタイプ・楽器得意・星晶獣。性能の詳細は要確認" },
-      { id: "c046", name: "リチャード", el: "風", fav: ["銃"], memo: "一張羅の勝負師　Lv1/40（0凸・未育成）｜特殊タイプ・銃得意（評価8.5）。通常攻撃軸のバッファー兼サブアタッカー。チップ数に応じて味方全体に追撃・与ダメUP" },
-      { id: "c047", name: "ジョイ", el: "風", fav: ["格闘", "弓"], memo: "純真なる釣鐘　Lv1/40（0凸・未育成）｜特殊タイプ・格闘/弓得意。性能の詳細は要確認" },
-      // 光 (30)
-      { id: "c048", name: "アルベール", el: "光", fav: ["剣"], memo: "雷迅卿　Lv100/100（最終）｜攻撃タイプ・ヒューマン・剣得意" },
-      { id: "c049", name: "イオ", el: "光", fav: ["杖"], memo: "リミテッド（蒼翠の魔法少女）　Lv100/100（最終）｜バランスタイプ・ヒューマン・杖得意。※通常版イオとは別キャラ" },
-      { id: "c050", name: "フェリ", el: "光", fav: ["短剣"], memo: "幽獣の主　Lv100/100（最終）｜バランスタイプ・エルーン・短剣得意" },
-      { id: "c051", name: "ルシオ", el: "光", fav: ["刀", "剣"], memo: "リミテッド（暁の裁定者）　Lv100/100（最終）｜バランスタイプ・種族その他・刀/剣得意" },
-      { id: "c052", name: "ヴィーラ", el: "光", fav: ["斧", "槍"], memo: "リミテッド（荘厳の双刃）　Lv100/100（最終）｜防御タイプ・星晶獣・斧/槍得意。※通常版ヴィーラとは別キャラ" },
-      { id: "c053", name: "サンダルフォン", el: "光", fav: ["剣", "刀"], memo: "復讐の天司　Lv100/100（最終）｜バランスタイプ・星晶獣・剣/刀得意" },
-      { id: "c054", name: "マコラ", el: "光", fav: ["刀"], memo: "十二神将（東の守護神）　Lv100/100（最終）｜攻撃タイプ・エルーン・刀得意" },
-      { id: "c055", name: "ソーン", el: "光", fav: ["弓"], memo: "十天衆　Lv80/80（最終上限解放前）｜バランスタイプ・ヒューマン・弓得意" },
-      { id: "c056", name: "フュンフ", el: "光", fav: ["杖"], memo: "十天衆　Lv80/80（最終上限解放前）｜回復タイプ・ハーヴィン・杖得意。LB Class 1、所持LB 8" },
-      { id: "c057", name: "ロボミ", el: "光", fav: ["銃"], memo: "愛宿せし鋼の戦士　Lv80/80｜攻撃タイプ・種族その他・銃得意" },
-      { id: "c058", name: "ペコリーヌ", el: "光", fav: ["剣"], memo: "コラボ（お腹ペコペコ）　Lv80/80｜防御タイプ・ヒューマン・剣得意" },
-      { id: "c059", name: "園田海未＆高坂穂乃果＆南ことり", el: "光", fav: ["弓", "杖"], memo: "コラボ（μ's）　Lv80/80｜バランスタイプ・ヒューマン・弓/杖得意" },
-      { id: "c060", name: "シロウ", el: "光", fav: ["刀", "格闘"], memo: "天衝きし鋼の戦士　Lv80/80｜攻撃タイプ・ヒューマン/その他・刀/格闘得意" },
-      { id: "c061", name: "カリオストロ", el: "光", fav: ["杖"], memo: "リミテッド（極致の錬金術師）　Lv80/80｜特殊タイプ・ヒューマン・杖得意。※通常版とは別キャラ" },
-      { id: "c062", name: "ネハン", el: "光", fav: ["銃", "格闘"], memo: "リミテッド（継技縁生）　Lv80/80｜特殊タイプ・エルーン・銃/格闘得意" },
-      { id: "c063", name: "アーサー", el: "光", fav: ["剣"], memo: "目覚めし輝剣　Lv80/80｜バランスタイプ・ヒューマン・剣得意" },
-      { id: "c064", name: "ルナール", el: "光", fav: ["剣"], memo: "アナザー（物語介入妄想少女Z）　Lv80/80｜攻撃タイプ・ハーヴィン・剣得意" },
-      { id: "c065", name: "ユニ", el: "光", fav: ["杖"], memo: "リミテッド（調停のいとし子）　Lv80/80｜バランスタイプ・星晶獣・杖得意" },
-      { id: "c066", name: "コスモス", el: "光", fav: ["銃", "剣"], memo: "リミテッド（調停を手放せし獣）　Lv80/80｜バランスタイプ・星晶獣・銃/剣得意" },
-      { id: "c067", name: "ウツセミ", el: "光", fav: ["楽器", "短剣"], memo: "極楽の鴆　Lv80/80｜特殊タイプ・ドラフ・楽器/短剣得意" },
-      { id: "c068", name: "サンダルフォン", el: "光", fav: ["剣", "刀"], memo: "リミテッド（荘重たる十二枚羽）　Lv80/80｜攻撃タイプ・星晶獣・剣/刀得意。※復讐の天司版とは別キャラ" },
-      { id: "c069", name: "スイ", el: "光", fav: ["格闘", "楽器"], memo: "琵琶語りの愛娘　Lv80/80｜回復タイプ・種族その他・格闘/楽器得意" },
-      { id: "c070", name: "ククル", el: "光", fav: ["銃"], memo: "水着（晴夏の銃設計士）　Lv80/80｜特殊タイプ・ヒューマン・銃得意" },
-      { id: "c071", name: "フィーナ", el: "光", fav: ["弓"], memo: "黒弓の憧憬　Lv80/80｜攻撃タイプ・ヒューマン・弓得意" },
-      { id: "c072", name: "コウ", el: "光", fav: ["刀", "楽器"], memo: "千年を繋ぐ者　Lv80/80｜バランスタイプ・エルーン・刀/楽器得意" },
-      { id: "c073", name: "アンリエット", el: "光", fav: ["剣", "楽器"], memo: "戦奏者　Lv80/80｜バランスタイプ・ヒューマン・剣/楽器得意" },
-      { id: "c074", name: "アンスリア", el: "光", fav: ["格闘", "楽器"], memo: "水着（潮騒の舞姫）　Lv80/80｜特殊タイプ・エルーン・格闘/楽器得意" },
-      { id: "c075", name: "パーシヴァル", el: "光", fav: ["剣"], memo: "礼装の貴公子　Lv1/40（0凸・未育成）｜バランスタイプ・ヒューマン・剣得意。※火のパーシヴァルとは別キャラ" },
-      { id: "c076", name: "マイシェラ", el: "光", fav: ["杖"], memo: "秀麗なる探求者　Lv1/40（0凸・未育成）｜特殊タイプ・エルーン・杖得意" },
-      { id: "c077", name: "シェリーネ", el: "光", fav: ["槍"], memo: "紅紫の衝動　Lv1/40（0凸・未育成）｜攻撃タイプ・エルーン・槍得意" },
-      // 闇 (30)
-      { id: "c078", name: "ヴァンピィ", el: "闇", fav: ["杖", "短剣"], memo: "吸血姫　Lv1/40（未育成）｜弱体兼火力役（評価9.4）。ディスペル・CT吸収・魅了・2回行動" },
-      { id: "c079", name: "ビカラ", el: "闇", fav: ["斧", "格闘"], memo: "十二神将｜最終済み Lv100。味方支援兼アタッカー（評価9.8）。奥義加速・回避・ディスペル・フルオートSS" },
-      { id: "c080", name: "オーキス", el: "闇", fav: ["短剣", "格闘"], memo: "リミテッド｜最終済み Lv100。アタッカー兼火力支援（評価9.7）。バリア維持で自己強化・闇追撃・ダメカ・弱体無効" },
-      { id: "c081", name: "ナルメア（闇）", el: "闇", fav: ["刀"], memo: "最終済み Lv90/100｜アタッカー兼敵弱体（評価9.5）。構え切替・70%追撃・ディスペル・スロウ" },
-      { id: "c082", name: "黒騎士", el: "闇", fav: ["剣", "銃"], memo: "リミテッド｜最終済み Lv81/100。アタッカー兼敵弱体（評価9.5）。ディスペル・スロウ・恐怖・かばう・自己回復" },
-      { id: "c083", name: "オリヴィエ", el: "闇", fav: ["剣"], memo: "リミテッド｜Lv80。アタッカー兼敵弱体（評価9.6）。宵闇の恐怖・スロウ・確定TA・闇30%追撃" },
-      { id: "c084", name: "ロベリア", el: "闇", fav: ["杖", "格闘"], memo: "バレンタイン｜Lv80/80。アビアタッカー兼敵弱体・味方支援（評価9.8）。刻印軸・永続防御50%UP・アビ与ダメ5万・奥義2回発動" },
-      { id: "c085", name: "ツクヨミ", el: "闇", fav: ["杖"], memo: "恒常｜Lv80。回復・味方支援（評価9.6）。刻印付与・奥義加速・永続奥義与ダメ上昇・被ダメ20%軽減・自動復活" },
-      { id: "c086", name: "オロロジャイア", el: "闇", fav: ["斧", "杖"], memo: "リミテッド｜Lv80。バッファー兼ディスペル役（評価9.9）。主人公通常後ディスペル自動発動・干渉Lv4で単体3回行動や即奥義・瀕死時全回復" },
-      { id: "c087", name: "マナマル", el: "闇", fav: ["短剣"], memo: "恒常｜Lv80。刻印アビアタッカー（評価9.5）。被ダメ終了時自動ダメアビ＋累積攻防DOWN" },
-      { id: "c088", name: "リッチ", el: "闇", fav: ["杖"], memo: "リミテッド｜Lv80/80。アタッカー兼回復・弱体役（評価9.8）。死の祝福で毒腐敗を回復変換・T終了時最大10回ダメ＋ゲージUP・スロウ" },
-      { id: "c089", name: "イッパツ", el: "闇", fav: ["格闘"], memo: "恒常｜Lv80/80。アタッカー兼弱体・奥義支援（評価9.5）。常時確定TA・奥義加速・ディスペル・スロウ" },
-      { id: "c090", name: "カシウス", el: "闇", fav: ["格闘", "槍"], memo: "配布（STAY MOON）｜Lv80/80。アビアタッカー兼弱体（評価9.5）。8hit＋ディスペル、敵特殊技後に即時再使用" },
-      { id: "c091", name: "フロレンス", el: "闇", fav: ["杖"], memo: "恒常｜Lv80/80。刻印アビダメ軸支援（評価9.5）。弱体無効・ディスガ・アビ上限UP・ブロック" },
-      { id: "c092", name: "ティラ", el: "闇", fav: ["格闘"], memo: "恒常｜Lv80/80。ディスペル兼アタッカー（評価9.7）。敵特殊技時に全体7倍ダメ＋ディスペル＋累積闇防御DOWN自動発動" },
-      { id: "c093", name: "サリエル", el: "闇", fav: ["斧"], memo: "リミテッド｜Lv80/80。通常軸アタッカー兼武器スキル支援（評価10・闇1位）。確定TA・3回行動・通常後1アビ自動発動・サブでも方陣/神石スキル20%UP" },
-      { id: "c094", name: "プレデター", el: "闇", fav: ["格闘"], memo: "恒常｜Lv80/80。瞬間火力の背水アタッカー（評価9.6）。確定TA・闇50%追撃・2回行動・ブレアサ" },
-      { id: "c095", name: "マヌ＝ポヌマウ", el: "闇", fav: ["槍", "格闘"], memo: "恒常｜Lv80/80。サブ運用の耐久支援（評価9.6）。サブ時3の倍数T終了時にHP/弱体回復" },
-      { id: "c096", name: "バザラガ", el: "闇", fav: ["斧"], memo: "恒常｜Lv70/80（未最終）。アビダメアタッカー兼壁役（評価9.5）" },
-      { id: "c097", name: "絢瀬絵里＆矢澤にこ＆東條希", el: "闇", fav: ["楽器", "杖"], memo: "コラボ（ラブライブ！）｜Lv51/80（未最終）。耐久支援・敵弱体（評価9.1）。全体40%カット・ディスペル" },
-      { id: "c098", name: "キャル", el: "闇", fav: ["杖"], memo: "コラボ（プリコネ）｜Lv1/40（未育成）。アビアタッカー兼弱体（評価8.5）" },
-      { id: "c099", name: "ルルーシュ・ランペルージ", el: "闇", fav: ["銃"], memo: "コラボ（コードギアス）｜Lv1/40（未育成・最終枠あり）。味方支援・敵弱体（評価9.5）。消去不可バフ・恐怖・追撃" },
-      { id: "c100", name: "フーちゃん", el: "闇", fav: ["銃"], memo: "アナザー｜Lv1/40（未育成）。全体確定TA＋闇20%追撃支援（評価9.4）" },
-      { id: "c101", name: "クロエ", el: "闇", fav: ["格闘"], memo: "恒常｜Lv1/40（未育成）。火力支援・サブ支援（評価9.5）。サブで再生＋光軽減" },
-      { id: "c102", name: "セワスチアン", el: "闇", fav: ["剣"], memo: "恒常｜Lv1/40（未育成）。短期向け自己強化アタッカー兼弱体（評価9.6）。開幕防御50%UP・再生・弱体無効" },
-      { id: "c103", name: "永遠の親愛 ユエル＆ソシエ", el: "闇", fav: ["刀", "楽器"], memo: "恒常｜Lv1/40（未育成）。アタッカー兼弱体（評価9.3）。2回行動・弱体無効・被ダメ無しT終了時自動ダメアビ" },
-      { id: "c104", name: "シロウ（闇）", el: "闇", fav: ["刀"], memo: "恒常｜Lv1/40（未育成）。盾役・耐久支援（評価9.1）。全属性60%カット・確定回避かばう" },
-      { id: "c105", name: "シス", el: "闇", fav: ["格闘"], memo: "配布版（十天衆シリーズ）｜Lv1/40（未育成）。回避軸アビアタッカー（評価9.0）" },
-      { id: "c106", name: "ローアイン", el: "闇", fav: ["短剣", "剣"], memo: "恒常｜Lv1/40（未育成）。奥義軸の味方支援（評価9.3）" },
-      { id: "c107", name: "アレーティア", el: "闇", fav: ["剣", "刀"], memo: "恒常｜4凸 Lv1/80（レベル未育成）。アビダメ軸アタッカー兼弱体・剣刀支援（評価9.4）。奥義ディスペル" }
+      { id: "c001", name: "チチリ", el: "火", fav: ["斧"], memo: "四聖｜アビダメ頻度の高いアタッカー（評価9.5）。編成で火マグナの加護UP" },
+      { id: "c003", name: "パーシヴァル", el: "火", fav: ["剣"], memo: "リミテッド｜火最強クラス（評価10）。追撃付きツープラ、極大奥義" }
     ],
     weapons: [
-      // 火 (14)
-      { id: "w001", name: "極マリシ烈火ノ太刀", el: "火", wt: "刀", count: 1, memo: "六道武器 Lv200｜EX攻刃特大。EXスキル渾身推奨" },
-      { id: "w002", name: "真・灼滅天の刃鎌", el: "火", wt: "斧", count: 1, memo: "六道武器 Lv200｜EX攻刃特大。斧ジョブのメイン候補" },
-      { id: "w003", name: "ニーラカンタ", el: "火", wt: "杖", count: 3, memo: "レガリア｜シヴァ杖。機炎方陣・渾身II＋守護。奥義で連撃UP" },
-      { id: "w004", name: "ドラゴニックハープ", el: "火", wt: "楽器", count: 1, memo: "ドラゴニックウェポン｜高難度向け耐久武器。※終末と同時装備不可" },
-      { id: "w005", name: "コロッサスケーン・イラ", el: "火", wt: "杖", count: 2, memo: "マグナ3｜イラ杖。機炎方陣・攻刃III＋マグナブースト（方陣20%UP）" },
-      { id: "w006", name: "永遠拒絶の大鎌", el: "火", wt: "斧", count: 1, memo: "終末の神器 Lv150｜火マグナ終末" },
-      { id: "w007", name: "コロッサスボンバー・イラ", el: "火", wt: "斧", count: 2, memo: "マグナ3｜イラ斧。奥義軸向け" },
-      { id: "w008", name: "オールド・エッケザックス", el: "火", wt: "剣", count: 4, memo: "オールド・プライマル｜オッケ。方陣攻刃/技巧（中）＋背水（小）" },
-      { id: "w009", name: "赤き熾炎の剣", el: "火", wt: "剣", count: 1, memo: "セラフィックウェポン｜火の天司武器" },
-      { id: "w010", name: "十狼雷・紅天", el: "火", wt: "銃", count: 1, memo: "天星器 Lv100｜エッセル最終用" },
-      { id: "w011", name: "クリムゾンスケイル", el: "火", wt: "斧", count: 1, memo: "約定武器 Lv40｜ミカ斧。EX攻刃・与ダメ上昇・ダメ上限" },
-      { id: "w012", name: "柘榴石の鉞", el: "火", wt: "斧", count: 1, memo: "四象武器 Lv200｜進境。長期戦・フルオート向け" },
-      { id: "w013", name: "セフィラの翠矛", el: "火", wt: "槍", count: 1, memo: "セフィリアン・オールド｜アーカルム産マグナ攻刃" },
-      { id: "w014", name: "セフィラの翠刃", el: "火", wt: "短剣", count: 2, memo: "セフィリアン・オールド｜アーカルム産マグナ攻刃" },
-      // 闇 (19)
-      { id: "w015", name: "バハムートダガー・フツルス", el: "闇", wt: "短剣", count: 1, memo: "バハムートウェポン 最終済み｜ヒューマン・エルーン・星晶獣・その他対象（通常攻刃30〜35%・HP15〜21%）" },
-      { id: "w016", name: "デモン・アドヴォケイト", el: "闇", wt: "槍", count: 1, memo: "六道武器 5凸Lv200｜ゼノディア槍。EX攻刃特大25.5%＋HP16%。槍ジョブメイン候補" },
-      { id: "w017", name: "真・普天幻魔", el: "闇", wt: "刀", count: 1, memo: "六道武器 5凸Lv200｜ゼノディア刀。EX攻刃特大25.5%＋HP16%。奥義睡眠" },
-      { id: "w018", name: "フェディエル・スパイン", el: "闇", wt: "剣", count: 2, memo: "アンセスタル 4凸×1・1凸×1｜六竜剣。通常渾身＋奥義与ダメ上昇（1本最大60万）" },
-      { id: "w019", name: "セレストザグナル・マグナ", el: "闇", wt: "斧", count: 3, memo: "マグナ 4凸×2・3凸×1｜セレ斧。黒霧方陣・攻刃III" },
-      { id: "w020", name: "セフィラの翠鎌", el: "闇", wt: "斧", count: 3, memo: "セフィリアン・オールド 4凸×2・2凸×1｜方陣攻刃＋アーカルム内技巧" },
-      { id: "w021", name: "闇の子の歯牙", el: "闇", wt: "斧", count: 1, memo: "セラフィック（天司武器） 4凸｜対光与ダメ23%UP＋闇の神威" },
-      { id: "w022", name: "アビススパイン", el: "闇", wt: "杖", count: 3, memo: "レガリア 4凸×2・無凸×1｜アバ杖。黒霧方陣・神威II＋必殺" },
-      { id: "w023", name: "ケルベロス・オーダー", el: "闇", wt: "銃", count: 1, memo: "討滅戦武器 4凸｜ケル銃。奈落の三手＋闇の背水" },
-      { id: "w024", name: "セレストクロー・マグナ", el: "闇", wt: "格闘", count: 3, memo: "マグナ 4凸×1・3凸×2｜セレ拳。黒霧方陣・攻刃II＋背水" },
-      { id: "w025", name: "ディアボロスボウ", el: "闇", wt: "弓", count: 2, memo: "討滅戦武器 4凸×2｜ディア弓。奈落の守護＋闇の攻刃" },
-      { id: "w026", name: "ゼカリヤ", el: "闇", wt: "楽器", count: 1, memo: "レガリア 4凸｜アバ琴。黒霧方陣・渾身＋守護。奥義再生・累積防御UP" },
-      { id: "w027", name: "永遠拒絶の太刀", el: "闇", wt: "刀", count: 1, memo: "終末の神器 4凸｜闇マグナ終末。黒霧方陣・神威III" },
-      { id: "w028", name: "セレストホーン・マグナ", el: "闇", wt: "槍", count: 1, memo: "マグナ 3凸｜セレ槍。方陣攻刃" },
-      { id: "w029", name: "幽冥の兇爪", el: "闇", wt: "格闘", count: 1, memo: "四象武器 3凸｜コク拳。黒霧方陣・攻刃III（4凸で進境II習得）" },
-      { id: "w030", name: "ペイン・アンド・ストレイン", el: "闇", wt: "斧", count: 1, memo: "リミテッド 無凸｜リッチ斧。煉の約定（与ダメ最大5万上昇・無凸有効）＋ボルテージ・オブ・アックスII" },
-      { id: "w031", name: "アビュドス", el: "闇", wt: "短剣", count: 1, memo: "エニアド 無凸｜オシリス短剣。煉の果断＋憎悪の進境" },
-      { id: "w032", name: "セレストダガー・アーテル", el: "闇", wt: "短剣", count: 1, memo: "マグナ・リバース 無凸｜アーテル短剣（マグナ3）。黒霧方陣・天賦II＋堅守II。高難度耐久用" },
-      { id: "w033", name: "ビガ・エドフ", el: "闇", wt: "杖", count: 1, memo: "エニアド 無凸｜オシリス杖。煉の洗礼＋憎悪の背水" },
-      // 風 (21)
-      { id: "w034", name: "アルカブ・プリオル", el: "風", wt: "格闘", count: 1, memo: "六道武器（ゼノサジ拳） Lv150/200｜EX攻刃。メイン奥義フルチェ後確定TA" },
-      { id: "w035", name: "ティアマトボルト・マグナ", el: "風", wt: "銃", count: 5, memo: "マグナ Lv200/200｜ティア銃。嵐竜方陣・攻刃＋背水" },
-      { id: "w036", name: "真・黄木天の箭", el: "風", wt: "槍", count: 1, memo: "六道武器（ゼノサジ槍） Lv200/200｜EX攻刃特大。奥義ディスペル" },
-      { id: "w037", name: "イーウィヤ・ビーク", el: "風", wt: "刀", count: 2, memo: "アンセスタル Lv150/150｜六竜刀。アビ与ダメ上昇（1本約10万UP）" },
-      { id: "w038", name: "ラストストームハープ", el: "風", wt: "楽器", count: 3, memo: "レガリア（グリム琴） Lv150/150｜嵐竜方陣・渾身＋技巧（3本で確定クリ）" },
-      { id: "w039", name: "サジタリウスボウ", el: "風", wt: "弓", count: 1, memo: "討滅戦 Lv150/150｜神石向けHP武器" },
-      { id: "w040", name: "果てぬ風呼の魔弓", el: "風", wt: "弓", count: 1, memo: "セラフィックウェポン Lv150/150｜風の天司武器" },
-      { id: "w041", name: "アブシンベル", el: "風", wt: "格闘", count: 1, memo: "エニアド（ラー拳） Lv150/150 覚醒Lv1攻撃｜HPが低いほど与ダメUP" },
-      { id: "w042", name: "橄欖の弩", el: "風", wt: "銃", count: 1, memo: "四象武器 Lv1/150（未強化）｜奥義再生。銃ジョブメイン候補" },
-      { id: "w043", name: "輝羅煌閃杖", el: "風", wt: "杖", count: 3, memo: "レガリア（グリム杖） Lv150/150｜高難度HP確保武器" },
-      { id: "w044", name: "オールド・ナラクーバラ", el: "風", wt: "槍", count: 1, memo: "オールド・プライマル Lv150/150｜短期周回向けW攻刃" },
-      { id: "w045", name: "永遠拒絶の槍", el: "風", wt: "槍", count: 1, memo: "終末の神器 Lv150（5凸進行中）｜風マグナ終末" },
-      { id: "w046", name: "ティアマトエッジ・アウラ", el: "風", wt: "短剣", count: 1, memo: "マグナ・リバース Lv150/150｜アウラ短剣（マグナ3）。高難度アビ軸向け" },
-      { id: "w047", name: "春ノ柔風", el: "風", wt: "楽器", count: 1, memo: "四象武器 Lv1/100（未強化）｜方陣攻刃＋守護" },
-      { id: "w048", name: "インドラリム", el: "風", wt: "弓", count: 2, memo: "プライマル Lv1/100（未強化）｜神石向け技巧＋堅守" },
-      { id: "w049", name: "ティアマトシュート・アウラ", el: "風", wt: "弓", count: 1, memo: "マグナ・リバース Lv1/100（未強化）｜アウラ弓（マグナ3）。短期背水周回向け" },
-      { id: "w050", name: "セフィラの翠剣", el: "風", wt: "剣", count: 1, memo: "セフィリアン・オールド Lv100/100｜アーカルム確定技巧用" },
-      { id: "w051", name: "天枢・極星剣", el: "風", wt: "剣", count: 1, memo: "極星器 Lv1/100（未強化）｜剣得意キャラ支援（全属性汎用）" },
-      { id: "w052", name: "アネモイの銀琴", el: "風", wt: "楽器", count: 2, memo: "四象武器 Lv1/40（0凸）｜経験値稼ぎ用" },
-      { id: "w053", name: "ティアマトボルト・アウラ", el: "風", wt: "銃", count: 3, memo: "マグナ・リバース Lv1/40（0凸・未強化）｜アウラ銃（マグナ3・マグナブースト枠）。最優先育成候補" },
-      { id: "w054", name: "輝剣クラウ・ソラス・ディオン", el: "風", wt: "剣", count: 2, memo: "リミテッド（リミシャル剣） Lv40/40（0凸）｜スキル15個以上でEX攻刃40%・防御25%・特殊上限7%" },
-      // 光 (34)
-      { id: "w055", name: "シュヴァリエソード・マグナ", el: "光", wt: "剣", count: 7, memo: "マグナ｜7本（5凸Lv200×1、4凸Lv150×5、4凸Lv1×1）。光マグナの主力" },
-      { id: "w056", name: "真・道天浄土", el: "光", wt: "剣", count: 1, memo: "六道武器 Lv200（5凸）" },
-      { id: "w057", name: "浄瑠璃", el: "光", wt: "銃", count: 1, memo: "英雄武器 Lv200（5凸）" },
-      { id: "w058", name: "フラマ・オルビス", el: "光", wt: "銃", count: 1, memo: "六道武器 Lv200（5凸）" },
-      { id: "w059", name: "オメガスウォード", el: "光", wt: "剣", count: 1, memo: "オメガウェポン Lv150（4凸）" },
-      { id: "w060", name: "永遠拒絶の剣", el: "光", wt: "剣", count: 1, memo: "終末の神器 Lv150（4凸）｜光マグナ終末" },
-      { id: "w061", name: "ル・オー・ホーン", el: "光", wt: "斧", count: 2, memo: "アンセスタル｜Lv150（4凸）×1、Lv1（3凸）×1" },
-      { id: "w062", name: "セフィラの翠杖", el: "光", wt: "杖", count: 1, memo: "セフィリアン・オールド Lv150（4凸）" },
-      { id: "w063", name: "紅陽扇", el: "光", wt: "格闘", count: 1, memo: "Lv150（4凸）" },
-      { id: "w064", name: "永遠の知識求る竪琴", el: "光", wt: "楽器", count: 1, memo: "セラフィックウェポン Lv150（4凸）｜光の天司武器" },
-      { id: "w065", name: "ソード・オブ・コスモス", el: "光", wt: "剣", count: 1, memo: "コスモスシリーズ Lv100（3凸）" },
-      { id: "w066", name: "三寅斧・真", el: "光", wt: "斧", count: 1, memo: "天星器 Lv100（3凸）" },
-      { id: "w067", name: "ドミニオンハープ", el: "光", wt: "楽器", count: 1, memo: "Lv100（3凸）" },
-      { id: "w068", name: "銀の依代の銃", el: "光", wt: "銃", count: 1, memo: "依代 Lv150（4凸）・スキルLvSP" },
-      { id: "w069", name: "シュヴァリエボルト・マグナ", el: "光", wt: "銃", count: 3, memo: "マグナ｜Lv1（3凸）×1、Lv1（0凸・EXスキル付き）×2" },
-      { id: "w070", name: "祝命の霊角", el: "光", wt: "弓", count: 1, memo: "四象武器 Lv1（3凸・未育成）" },
-      { id: "w071", name: "シュヴァリエハープ・マグナ", el: "光", wt: "楽器", count: 1, memo: "マグナ Lv1（3凸・未育成）" },
-      { id: "w072", name: "スレイプニルシュー", el: "光", wt: "楽器", count: 3, memo: "プライマル Lv1（3凸×1＋低凸×2）" },
-      { id: "w073", name: "シュヴァリエセイバー・クレド", el: "光", wt: "刀", count: 2, memo: "マグナ・リバース（マグナ3） Lv1（3凸・未育成）" },
-      { id: "w074", name: "ハルモニア", el: "光", wt: "楽器", count: 1, memo: "リミテッド Lv80（2凸）｜光約定武器" },
-      { id: "w075", name: "シュヴァリエランス・クレド", el: "光", wt: "槍", count: 2, memo: "マグナ・リバース（マグナ3） Lv1（1凸・未育成）" },
-      { id: "w076", name: "ミトロンの宝剣", el: "光", wt: "短剣", count: 2, memo: "レガリア Lv1（0凸・未育成）" },
-      { id: "w077", name: "炎の柱", el: "光", wt: "槍", count: 1, memo: "レガリア Lv1（0凸・未育成）" },
-      { id: "w078", name: "ダガー・オブ・コスモス", el: "光", wt: "短剣", count: 1, memo: "コスモスシリーズ Lv1（0凸）" },
-      { id: "w079", name: "ランス・オブ・コスモス", el: "光", wt: "槍", count: 1, memo: "コスモスシリーズ Lv1（0凸）" },
-      { id: "w080", name: "シュヴァリエブージ・マグナ", el: "光", wt: "斧", count: 1, memo: "マグナ Lv1（0凸・未育成）" },
-      { id: "w081", name: "クークヴァーギア・ミーレス", el: "光", wt: "銃", count: 2, memo: "ミーレスシリーズ Lv1（0凸）" },
-      { id: "w082", name: "シュヴァリエボルト・クレド", el: "光", wt: "銃", count: 3, memo: "マグナ・リバース（マグナ3） Lv1（0凸・未育成）" },
-      { id: "w083", name: "ミトロンの籠手", el: "光", wt: "格闘", count: 1, memo: "レガリア Lv1（0凸・未育成）" },
-      { id: "w084", name: "ミトロンの弓", el: "光", wt: "弓", count: 1, memo: "レガリア Lv1（0凸・未育成）" },
-      { id: "w085", name: "ハルシエシス", el: "光", wt: "弓", count: 1, memo: "エニアド Lv1（0凸・未育成）｜Lv100で覚醒可能" },
-      { id: "w086", name: "ヘリオガバルス・ミーレス", el: "光", wt: "楽器", count: 2, memo: "ミーレスシリーズ Lv1（0凸）" },
-      { id: "w087", name: "アルテミスボウ", el: "光", wt: "弓", count: 3, memo: "Lv1（0凸・未育成）" },
-      { id: "w088", name: "ホルアクティ", el: "光", wt: "刀", count: 1, memo: "エニアド Lv1（0凸・未育成）｜Lv100で覚醒可能" }
+      { id: "w001", name: "極マリシ烈火ノ太刀", el: "火", wt: "刀", count: 1, memo: "六道武器 Lv200｜EX攻刃特大" }
     ],
     summons: [
-      // 火 (7)
-      { id: "s001", name: "コロッサス・マグナ", el: "火", memo: "限界超越済み Lv250｜火マグナのメイン石（必須）" },
-      { id: "s002", name: "ザ・デビル", el: "火", memo: "未最終｜アーカルム石。サブでHPUP加護、召喚で敵防御25%DOWN" },
-      { id: "s003", name: "ザ・サン", el: "火", memo: "最終済｜アーカルム石。サブで火キャラ与ダメUP、召喚で火キャラ再行動" },
-      { id: "s004", name: "シヴァ", el: "火", memo: "ジェネシス Lv40｜召喚で全体の奥義・攻撃火力大幅UP（1ターン討伐で重宝）" },
-      { id: "s005", name: "ミカエル", el: "火", memo: "天司 Lv40｜サブ：火キャラのダメージ上限UP（必須級）。召喚：無属性ダメ＋ディスペル＋スロウ" },
-      { id: "s006", name: "ヴェルサシア", el: "火", memo: "プロヴィデンス Lv40｜評価10。メイン全属性200%UP・他化自在、召喚でヒット数増加" },
-      { id: "s007", name: "ウィルナス", el: "火", memo: "六竜 Lv40｜サブで火属性系スキル強化" },
-      // 水 (9)
-      { id: "s008", name: "リヴァイアサン・マグナ", el: "水", memo: "限界超越済み Lv250｜水マグナのメイン石" },
-      { id: "s009", name: "ポセイドン", el: "水", memo: "Lv100｜要確認（イベント版か気高き水神か）" },
-      { id: "s010", name: "ヴァルナ", el: "水", memo: "オプティマス Lv60｜水の神石メイン" },
-      { id: "s011", name: "エウロペ", el: "水", memo: "ジェネシス Lv60｜召喚で戦闘不能の味方を復活（1戦1回）" },
-      { id: "s012", name: "ガブリエル", el: "水", memo: "天司 Lv60｜サブ：水キャラのダメージ上限UP。召喚：火属性ダメージカット" },
-      { id: "s013", name: "ザ・ムーン", el: "水", memo: "アーカルム 最終済み｜サブで使う石。召喚でターン経過とともに水属性攻防UP" },
-      { id: "s014", name: "竜吉公主", el: "水", memo: "クレスト Lv40｜サブ：刻印数に応じて水属性攻撃UP" },
-      { id: "s015", name: "ワムデュス", el: "水", memo: "六竜 Lv40｜水属性の武器スキル強化" },
-      { id: "s016", name: "ヤチマ", el: "水", memo: "プロヴィデンス Lv40｜4凸で1ターンに2回召喚可能" },
-      // 土 (6)
-      { id: "s017", name: "ユグドラシル・マグナ", el: "土", memo: "限界超越済み Lv250｜土マグナのメイン石" },
-      { id: "s018", name: "ティターン", el: "土", memo: "オプティマス Lv80｜土の神石メイン。召喚で1ターンガッツ" },
-      { id: "s019", name: "ウリエル", el: "土", memo: "天司 Lv40｜サブ：土キャラのダメージ上限UP。召喚：全体奥義ゲージ30%UP" },
-      { id: "s020", name: "ゴッドガード・ブローディア", el: "土", memo: "ジェネシス Lv40｜召喚で全属性ダメージカット（3凸以上で100%）" },
-      { id: "s021", name: "ザ・ハングドマン", el: "土", memo: "アーカルム Lv100｜サブで土キャラ与ダメUP。召喚：弱体回復＋ランダム強化" },
-      { id: "s022", name: "ドグー", el: "土", memo: "クレスト Lv60｜サブ：刻印数に応じて土属性攻撃UP" },
-      // 風 (6)
-      { id: "s023", name: "ティアマト・マグナ", el: "風", memo: "限界超越済み Lv250｜風マグナのメイン石（必須）。加護170%＋サブ加護（攻撃・防御10%UP）" },
-      { id: "s024", name: "グリームニル", el: "風", memo: "ジェネシス Lv80｜召喚で10000ダメージ分のバリア" },
-      { id: "s025", name: "蒼空の楔", el: "風", memo: "Lv150｜サブでマグナの加護を30%増幅（マグナなら全属性で使える必須級サブ石）" },
-      { id: "s026", name: "カシオペア", el: "風", memo: "ロブル Lv40｜サブ：HP80%以上で風キャラの与ダメ最大5万UP" },
-      { id: "s027", name: "ジャッジメント", el: "風", memo: "アーカルム SR段階｜サブ：風キャラが土属性の敵に与えるダメージUP（古戦場等で有効・優先育成）" },
-      { id: "s028", name: "オウルキャット", el: "風", memo: "ベルム 2凸（Lv1/80・未育成）｜サブ：風キャラのHP UP（3凸で25%）" },
-      // 光 (12)
-      { id: "s029", name: "シュバリエ・マグナ", el: "光", memo: "マグナシリーズ Lv220/220（6凸）｜光マグナ編成のメイン石" },
-      { id: "s030", name: "ルシフェル", el: "光", memo: "プロヴィデンスシリーズ Lv60/60" },
-      { id: "s031", name: "サンダルフォン", el: "光", memo: "Lv100/100（3凸）｜サブで光キャラHP UP" },
-      { id: "s032", name: "ノビヨ", el: "光", memo: "Lv150/150（4凸）｜アイテムドロップ率・獲得経験値・RP UP" },
-      { id: "s033", name: "ヘイムダル", el: "光", memo: "クレストシリーズ Lv1/60（0凸・未育成）" },
-      { id: "s034", name: "アルテミス", el: "光", memo: "ベルムシリーズ Lv40/40（0凸）" },
-      { id: "s035", name: "ル・オー", el: "光", memo: "六竜シリーズ Lv40/40（0凸）" },
-      { id: "s036", name: "フェアリープリンセス", el: "光", memo: "ロブルシリーズ Lv1/40（0凸・未育成）" },
-      { id: "s037", name: "カーバンクル・オパール", el: "光", memo: "SR・カーバンクルシリーズ Lv75/75（3凸）｜闇耐性50%・光攻撃50%" },
-      { id: "s038", name: "ザ・スター", el: "光", memo: "SR・アーカルムシリーズ Lv60/75（3凸）｜サブで光キャラ与ダメUP（天司石未所持のため重要）" },
-      { id: "s039", name: "ロボミ発進指令", el: "光", memo: "Lv1/100（3凸・未育成）" },
-      { id: "s040", name: "トール", el: "光", memo: "Lv1/80（3凸・未育成）｜召喚で強力な弱体効果" },
-      // 闇 (8)
-      { id: "s041", name: "セレスト・マグナ", el: "闇", memo: "Lv220｜闇マグナのメイン石。黒霧方陣を強化（最大140%）" },
-      { id: "s042", name: "黒麒麟", el: "闇", memo: "Lv40｜3凸の召喚でアビリティを即再使用可能に（1戦1回）" },
-      { id: "s043", name: "デス", el: "闇", memo: "アーカルム Lv100｜サブで闇キャラの与ダメUP。召喚で味方戦闘不能＋4T確定TA" },
-      { id: "s044", name: "サリエル", el: "闇", memo: "天司 Lv40｜サブ：闇キャラのダメージ上限UP（闇で必須級）" },
-      { id: "s045", name: "ベリアル", el: "闇", memo: "プロヴィデンス Lv40｜全属性で与ダメを伸ばせるサブ石（HP30%減少）" },
-      { id: "s046", name: "ナイアルラトホテップ", el: "闇", memo: "クレスト Lv150｜サブ：刻印数に応じて闇属性攻撃UP" },
-      { id: "s047", name: "ベルゼバブ", el: "闇", memo: "プロヴィデンス Lv60｜召喚で無属性/自属性大ダメ＋防御DOWN・ディスペル" },
-      { id: "s048", name: "オロロジャイア", el: "闇", memo: "プロヴィデンス Lv60｜サブで主人公1アビ変化・召喚で全体バフ" }
+      { id: "s001", name: "コロッサス・マグナ", el: "火", memo: "限界超越済み Lv250｜火マグナのメイン石" }
     ],
     jobs: [
-      { id: "j001", name: "ファイター", el: "不明", memo: "Class I｜攻撃タイプ／剣・斧" },
-      { id: "j002", name: "ナイト", el: "不明", memo: "Class I｜防御タイプ／剣・槍" },
-      { id: "j003", name: "プリースト", el: "不明", memo: "Class I｜回復タイプ／杖・槍" },
-      { id: "j004", name: "ウィザード", el: "不明", memo: "Class I｜攻撃タイプ／杖・短剣" },
-      { id: "j005", name: "シーフ", el: "不明", memo: "Class I｜バランスタイプ／短剣・銃" },
-      { id: "j006", name: "エンハンサー", el: "不明", memo: "Class I｜特殊タイプ／剣・短剣" },
-      { id: "j007", name: "グラップラー", el: "不明", memo: "Class I｜攻撃タイプ／格闘" },
-      { id: "j008", name: "レンジャー", el: "不明", memo: "Class I｜バランスタイプ／弓・銃" },
-      { id: "j009", name: "ハーピスト", el: "不明", memo: "Class I｜特殊タイプ／楽器・短剣" },
-      { id: "j010", name: "ランサー", el: "不明", memo: "Class I｜攻撃タイプ／槍・斧" },
-      { id: "j011", name: "ウォーリア", el: "不明", memo: "Class II｜攻撃タイプ／剣・斧" },
-      { id: "j012", name: "フォートレス", el: "不明", memo: "Class II｜防御タイプ／剣・槍" },
-      { id: "j013", name: "クレリック", el: "不明", memo: "Class II｜回復タイプ／杖・槍" },
-      { id: "j014", name: "ソーサラー", el: "不明", memo: "Class II｜攻撃タイプ／杖・短剣" },
-      { id: "j015", name: "レイダー", el: "不明", memo: "Class II｜バランスタイプ／短剣・銃" },
-      { id: "j016", name: "アルカナソード", el: "不明", memo: "Class II｜特殊タイプ／剣・短剣" },
-      { id: "j017", name: "クンフー", el: "不明", memo: "Class II｜攻撃タイプ／格闘" },
-      { id: "j018", name: "マークスマン", el: "不明", memo: "Class II｜バランスタイプ／弓・銃" },
-      { id: "j019", name: "ミンストレル", el: "不明", memo: "Class II｜特殊タイプ／楽器・短剣" },
-      { id: "j020", name: "ドラグーン", el: "不明", memo: "Class II｜攻撃タイプ／槍・斧" },
-      { id: "j021", name: "ウェポンマスター", el: "不明", memo: "Class III｜攻撃タイプ／剣・斧" },
-      { id: "j022", name: "ホーリーセイバー", el: "不明", memo: "Class III｜防御タイプ／剣・槍" },
-      { id: "j023", name: "ビショップ", el: "不明", memo: "Class III｜回復タイプ／杖・槍" },
-      { id: "j024", name: "ハーミット", el: "不明", memo: "Class III｜攻撃タイプ／杖・短剣" },
-      { id: "j025", name: "ホークアイ", el: "不明", memo: "Class III｜バランスタイプ／短剣・銃" },
-      { id: "j026", name: "ダークフェンサー", el: "不明", memo: "Class III｜特殊タイプ／剣・短剣" },
-      { id: "j027", name: "オーガ", el: "不明", memo: "Class III｜攻撃タイプ／格闘" },
-      { id: "j028", name: "サイドワインダー", el: "不明", memo: "Class III｜バランスタイプ／弓・銃" },
-      { id: "j029", name: "スーパースター", el: "不明", memo: "Class III｜特殊タイプ／楽器・短剣" },
-      { id: "j030", name: "ヴァルキュリア", el: "不明", memo: "Class III｜攻撃タイプ／槍・斧" },
-      { id: "j031", name: "グラディエーター", el: "不明", memo: "Class III｜攻撃タイプ／剣・刀" },
-      { id: "j032", name: "ベルセルク", el: "不明", memo: "Class IV｜攻撃タイプ／剣・斧" },
-      { id: "j033", name: "スパルタ", el: "不明", memo: "Class IV｜防御タイプ／剣・槍" },
-      { id: "j034", name: "セージ", el: "不明", memo: "Class IV｜回復タイプ／杖・槍" },
-      { id: "j035", name: "ウォーロック", el: "不明", memo: "Class IV｜攻撃タイプ／杖・短剣" },
-      { id: "j036", name: "義賊", el: "不明", memo: "Class IV｜バランスタイプ／短剣・銃" },
-      { id: "j037", name: "カオスルーダー", el: "不明", memo: "Class IV｜特殊タイプ／剣・短剣" },
-      { id: "j038", name: "レスラー", el: "不明", memo: "Class IV｜攻撃タイプ／格闘" },
-      { id: "j039", name: "ハウンドドッグ", el: "不明", memo: "Class IV｜バランスタイプ／弓・銃" },
-      { id: "j040", name: "エリュシオン", el: "不明", memo: "Class IV｜特殊タイプ／楽器・短剣" },
-      { id: "j041", name: "アプサラス", el: "不明", memo: "Class IV｜攻撃タイプ／槍・斧" },
-      { id: "j042", name: "クリュサオル", el: "不明", memo: "Class IV｜攻撃タイプ／剣・刀" },
-      { id: "j043", name: "ランバージャック", el: "不明", memo: "Class IV｜バランスタイプ／斧・楽器" },
-      { id: "j044", name: "キャバルリー", el: "不明", memo: "Class IV｜防御タイプ／槍・銃" },
-      { id: "j045", name: "モンク", el: "不明", memo: "Class IV｜攻撃タイプ／格闘・杖" },
-      { id: "j046", name: "ロビンフッド", el: "不明", memo: "Class IV｜特殊タイプ／弓" },
-      { id: "j047", name: "レリックバスター", el: "不明", memo: "Class IV｜攻撃タイプ／剣・銃" },
-      { id: "j048", name: "ヤマト", el: "不明", memo: "Class IV｜攻撃タイプ／剣・刀" },
-      { id: "j049", name: "ヴァイキング", el: "不明", memo: "Class V｜攻撃タイプ／剣・斧" },
-      { id: "j050", name: "マナダイバー", el: "不明", memo: "Class V｜特殊タイプ／杖・短剣" },
-      { id: "j051", name: "アルケミスト", el: "不明", memo: "EX I Lv1｜回復タイプ／短剣・銃" },
-      { id: "j052", name: "侍", el: "不明", memo: "EX I COMPLETE（Lv20）｜攻撃タイプ／刀・弓" },
-      { id: "j053", name: "剣聖", el: "不明", memo: "EX I COMPLETE（Lv20）｜特殊タイプ／剣・刀" },
       { id: "j054", name: "剣豪", el: "不明", memo: "EX II COMPLETE（Lv20）・マスターLv25｜攻撃タイプ／刀・弓" }
     ]
   };
@@ -1201,10 +865,12 @@
   const tag = t => el("span", { className: "tag", textContent: t });
 
   let state = emptyState();
+  let filterKind = "all";
   let filterEl = "全部";
   let filterWt = "全種";
   let searchQuery = "";
   let editingId = null;
+  let expandedIds = new Set();
   let advEl = "風";
 
   function showToast(id, msg) {
@@ -1218,9 +884,9 @@
   function save() {
     try {
       localStorage.setItem(LS_KEY, JSON.stringify(state));
-      $("storeState").textContent = "ブラウザに保存済み（" + total() + "件）";
+      $("storeState").textContent = "保存済み（計" + total() + "件）";
     } catch (e) {
-      $("storeState").textContent = "保存容量の上限により一部保存できませんでした";
+      $("storeState").textContent = "保存容量超過";
     }
   }
 
@@ -1232,8 +898,8 @@
       const hasValidData = parsed && (Array.isArray(parsed.chars) || Array.isArray(parsed["キャラ"]));
       if (hasValidData) {
         adopt(parsed, true);
-        $("storeState").textContent = "GitHub JSONと同期済み（" + total() + "件）";
-        if (!silent) showToast("backupMsg", "gbf-roster-all.json の最新データを読み込みました（計" + total() + "件）！");
+        $("storeState").textContent = "GitHub JSON同期済（" + total() + "件）";
+        if (!silent) showToast("backupMsg", "gbf-roster-all.json を読み込みました（計" + total() + "件）！");
         return true;
       }
     } catch (e) {
@@ -1243,7 +909,6 @@
   }
 
   async function loadInitial() {
-    // GitHub Pages等で公開されている場合は、同じフォルダの gbf-roster-all.json を優先して自動読み込み
     const synced = await syncExternalJson(true);
     if (synced) return;
 
@@ -1251,7 +916,7 @@
       const raw = localStorage.getItem(LS_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.chars)) {
+        if (parsed && Array.isArray(parsed.chars) && parsed.chars.length > 0) {
           adopt(parsed, false);
           return;
         }
@@ -1262,7 +927,6 @@
 
   function adopt(data, shouldSave = true) {
     const next = emptyState();
-    // Claude書き出し形式（日本語キー：キャラ・武器・召喚石・主人公ジョブ）と標準形式の両方に対応
     const isClaudeFormat = data && (Array.isArray(data["キャラ"]) || Array.isArray(data["武器"]) || Array.isArray(data["召喚石"]) || Array.isArray(data["主人公ジョブ"]));
     const keyMap = isClaudeFormat
       ? { chars: "キャラ", weapons: "武器", summons: "召喚石", jobs: "主人公ジョブ" }
@@ -1292,11 +956,11 @@
     }
     state = next;
     if (shouldSave) save();
-    else $("storeState").textContent = "ブラウザに保存済み（" + total() + "件）";
+    else $("storeState").textContent = "保存済み（計" + total() + "件）";
     renderLists();
   }
 
-  // ---------- 選択肢の初期化 ----------
+  // 選択肢初期化
   for (const e of ELS) $("addEl").append(el("option", { value: e, textContent: e }));
   $("addEl").value = "風";
 
@@ -1309,24 +973,35 @@
   wtOptions($("addFav1"), "未設定");
   wtOptions($("addFav2"), "なし");
 
-  function buildSeg(box, values, get, set) {
+  function buildSeg(box, entries, get, set) {
     box.textContent = "";
-    for (const v of values) {
-      const b = el("button", { type: "button", textContent: v });
-      if (ELS.includes(v)) b.dataset.el = v;
-      b.setAttribute("aria-pressed", String(get() === v));
+    for (const entry of entries) {
+      const val = typeof entry === "string" ? entry : entry.val;
+      const label = typeof entry === "string" ? entry : entry.label;
+      const b = el("button", { type: "button", textContent: label });
+      if (ELS.includes(val)) b.dataset.el = val;
+      b.setAttribute("aria-pressed", String(get() === val));
       b.onclick = () => {
-        set(v);
-        buildSeg(box, values, get, set);
+        set(val);
+        buildSeg(box, entries, get, set);
       };
       box.append(b);
     }
   }
+
+  buildSeg($("kindSeg"), [
+    { val: "all", label: "すべて表示" },
+    { val: "chars", label: "キャラ" },
+    { val: "weapons", label: "武器" },
+    { val: "summons", label: "召喚石" },
+    { val: "jobs", label: "ジョブ" }
+  ], () => filterKind, v => { filterKind = v; renderLists(); });
+
   buildSeg($("filterSeg"), ["全部", ...ELS.slice(0, 6)], () => filterEl, v => { filterEl = v; renderLists(); });
   buildSeg($("wtSeg"), ["全種", ...WTYPES], () => filterWt, v => { filterWt = v; renderLists(); });
   buildSeg($("advEl"), ELS.slice(0, 6), () => advEl, v => { advEl = v; renderScope(); updatePromptPreview(); });
 
-  // ---------- タブ切り替え ----------
+  // タブ切り替え
   function route() {
     const advice = location.hash === "#advice";
     $("viewRoster").hidden = advice;
@@ -1345,19 +1020,22 @@
   }
   addEventListener("hashchange", route);
 
-  // ---------- 一覧表示 ----------
   function total() {
     return Object.keys(KINDS).reduce((n, k) => n + state[k].length, 0);
   }
   const jobChip = () => el("span", { className: "el job", textContent: "J", title: "ジョブ" });
   const chipFor = (k, it) => k === "jobs" ? jobChip() : elChip(it.el);
 
+  // 一覧レンダリング
   function renderLists() {
     const box = $("lists");
     box.textContent = "";
+    box.className = filterKind === "all" ? "lists" : "lists single-col";
     const q = searchQuery.trim().toLowerCase();
 
-    for (const k of Object.keys(KINDS)) {
+    const targetKinds = filterKind === "all" ? Object.keys(KINDS) : [filterKind];
+
+    for (const k of targetKinds) {
       const matchWt = it => filterWt === "全種" || k === "summons"
         || (k === "weapons" && it.wt === filterWt)
         || (k === "chars" && (it.fav || []).includes(filterWt))
@@ -1382,31 +1060,19 @@
           ul.append(editRow(k, it));
           continue;
         }
-        const titleSpan = el("span", { className: "title-txt", textContent: it.name });
-        const nm = el("span", { className: "nm", title: "タップして編集", tabIndex: 0 }, titleSpan);
-        if (k === "weapons") nm.append(tag(it.wt || "武器種？"));
-        if (k === "chars") for (const f of (it.fav || [])) nm.append(tag(f));
-        if (it.memo) nm.append(el("span", { className: "memo", textContent: it.memo }));
-        if (it.detail) {
-          const sumTxt = k === "weapons" ? "スキル詳細" : k === "chars" ? "アビリティ詳細" : "詳細";
-          nm.append(el("details", { className: "detail" }, el("summary", { textContent: sumTxt }), el("div", { textContent: it.detail })));
-        }
 
-        nm.onclick = ev => {
-          if (ev.target.closest && ev.target.closest("details")) return;
-          editingId = it.id;
-          renderLists();
-        };
-        nm.onkeydown = ev => { if (ev.key === "Enter") nm.click(); };
+        const isExp = expandedIds.has(it.id);
+        const li = el("li", { className: "item-card" + (isExp ? " expanded" : "") });
 
-        const del = el("button", { type: "button", textContent: "削除", title: it.name + " を削除" });
-        del.onclick = () => {
-          state[k] = state[k].filter(x => x.id !== it.id);
-          save();
-          renderLists();
-        };
+        // ヘッダー行（属性・名前・タグ・操作ボタン）
+        const head = el("div", { className: "item-head" }, chipFor(k, it));
+        head.append(el("span", { className: "item-title", textContent: it.name }));
 
-        const li = el("li", {}, chipFor(k, it), nm);
+        if (k === "weapons") head.append(tag(it.wt || "武器種？"));
+        if (k === "chars") for (const f of (it.fav || [])) head.append(tag(f));
+
+        const actions = el("div", { className: "item-actions" });
+
         if (k === "weapons") {
           const out = el("output", { textContent: "×" + (it.count || 1) });
           const minus = el("button", { type: "button", textContent: "−", title: "1本減らす" });
@@ -1414,11 +1080,51 @@
           minus.disabled = (it.count || 1) <= 1;
           minus.onclick = () => { it.count = Math.max(1, (it.count || 1) - 1); save(); renderLists(); };
           plus.onclick = () => { it.count = Math.min(99, (it.count || 1) + 1); save(); renderLists(); };
-          li.append(el("span", { className: "stepper" }, minus, out, plus));
+          actions.append(el("span", { className: "stepper" }, minus, out, plus));
         }
-        li.append(del);
+
+        if (it.detail || (it.memo && it.memo.length > 55)) {
+          const detBtn = el("button", {
+            type: "button",
+            className: "btn-mini toggle-detail",
+            textContent: isExp ? "▲ 閉じる" : (k === "weapons" ? "▼ スキル詳細" : k === "chars" ? "▼ アビ詳細" : "▼ 詳細")
+          });
+          detBtn.onclick = () => {
+            if (expandedIds.has(it.id)) expandedIds.delete(it.id);
+            else expandedIds.add(it.id);
+            renderLists();
+          };
+          actions.append(detBtn);
+        }
+
+        const editBtn = el("button", { type: "button", className: "btn-mini", textContent: "編集" });
+        editBtn.onclick = () => { editingId = it.id; renderLists(); };
+        actions.append(editBtn);
+
+        const delBtn = el("button", { type: "button", className: "btn-mini del", textContent: "削除" });
+        delBtn.onclick = () => {
+          state[k] = state[k].filter(x => x.id !== it.id);
+          save();
+          renderLists();
+        };
+        actions.append(delBtn);
+
+        head.append(actions);
+        li.append(head);
+
+        // メモ欄
+        if (it.memo) {
+          li.append(el("div", { className: "item-memo", textContent: it.memo }));
+        }
+
+        // 詳細性能ボックス（展開時のみ表示）
+        if (it.detail) {
+          li.append(el("div", { className: "item-detail-box", textContent: it.detail }));
+        }
+
         ul.append(li);
       }
+
       box.append(el("div", { className: "list" }, el("h3", {}, KINDS[k], el("span", { className: "count", textContent: items.length + " / " + state[k].length + "件" })), ul));
     }
     $("totalCount").textContent = total();
@@ -1427,15 +1133,11 @@
 
   function editRow(k, it) {
     const name = el("input", { className: "e-name", value: it.name });
-    name.setAttribute("aria-label", "名前");
     const sel = el("select");
-    sel.setAttribute("aria-label", "属性");
     for (const e of ELS) sel.append(el("option", { value: e, textContent: e + "属性" }));
     sel.value = it.el;
     const memo = el("input", { className: "e-memo", value: it.memo, placeholder: "メモ（凸数、SLv、評価など）" });
-    memo.setAttribute("aria-label", "メモ");
-    const detailArea = el("textarea", { className: "e-memo", rows: 4, value: it.detail || "", placeholder: "アビリティ・スキル詳細（任意）" });
-    detailArea.setAttribute("aria-label", "詳細");
+    const detailArea = el("textarea", { className: "e-memo", rows: 5, value: it.detail || "", placeholder: "アビリティ・スキル詳細（任意）" });
     if (k === "jobs") sel.hidden = true;
 
     const li = el("li", { className: "editing" }, name, sel);
@@ -1445,7 +1147,6 @@
       wtSel = el("select");
       wtOptions(wtSel, "武器種：未設定");
       wtSel.value = it.wt || "";
-      wtSel.setAttribute("aria-label", "武器種");
       li.append(wtSel);
     }
     if (k === "chars") {
@@ -1455,13 +1156,10 @@
       fav2 = el("select");
       wtOptions(fav2, "2つ目：なし");
       fav2.value = (it.fav || [])[1] || "";
-      fav1.setAttribute("aria-label", "得意武器");
-      fav2.setAttribute("aria-label", "得意武器（2つ目）");
       li.append(fav1, fav2);
     }
     if (k === "weapons") {
       cnt = el("input", { type: "number", min: 1, max: 99, value: it.count || 1, style: "width:5em" });
-      cnt.setAttribute("aria-label", "本数");
       li.append(cnt);
     }
     li.append(memo, detailArea);
@@ -1473,9 +1171,9 @@
       if (!n) { name.focus(); return; }
       it.name = n.slice(0, 60);
       it.el = normEl(sel.value);
-      it.memo = memo.value.trim().slice(0, 600);
+      it.memo = memo.value.trim().slice(0, 1200);
       const det = detailArea.value.trim();
-      if (det) it.detail = det.slice(0, 20000);
+      if (det) it.detail = det.slice(0, 25000);
       else delete it.detail;
       if (cnt) it.count = Math.min(99, Math.max(1, parseInt(cnt.value, 10) || 1));
       if (wtSel) it.wt = normWt(wtSel.value);
@@ -1485,17 +1183,11 @@
       renderLists();
     };
     cancel.onclick = () => { editingId = null; renderLists(); };
-    const keys = ev => {
-      if (ev.key === "Enter" && !ev.isComposing) ok.click();
-      if (ev.key === "Escape") cancel.click();
-    };
-    [name, memo].forEach(i => i.addEventListener("keydown", keys));
     li.append(el("span", { className: "e-actions" }, cancel, ok));
-    setTimeout(() => memo.focus(), 0);
     return li;
   }
 
-  // ---------- 追加処理 ----------
+  // 追加処理
   function addItem(kind, name, e, memo, count, extra = {}) {
     name = String(name || "").trim();
     if (!name) return false;
@@ -1503,7 +1195,7 @@
       id: uidGen(),
       name: name.slice(0, 60),
       el: normEl(e),
-      memo: String(memo || "").trim().slice(0, 600)
+      memo: String(memo || "").trim().slice(0, 1200)
     };
     if (kind === "weapons") {
       item.count = Math.min(99, Math.max(1, parseInt(count, 10) || 1));
@@ -1522,8 +1214,6 @@
     $("addWtField").hidden = k !== "weapons";
     $("addFavField").hidden = k !== "chars";
     $("addElField").hidden = k === "jobs";
-    $("addName").placeholder = k === "jobs" ? "例：オリジンファイター" : "例：ナルメア";
-    $("addMemo").placeholder = k === "jobs" ? "例：マスターLv30／EXアビ：ミゼラブルミスト" : "例：最終済み／4凸／SLv15";
   };
   $("addKind").addEventListener("change", syncCountField);
   syncCountField();
@@ -1540,13 +1230,11 @@
       $("addWt").value = "";
       $("addFav1").value = "";
       $("addFav2").value = "";
-      $("addName").focus();
       save();
       renderLists();
       showToast("backupMsg", "追加しました！");
     }
   };
-  $("addName").addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.isComposing) $("addBtn").click(); });
 
   $("bulkBtn").onclick = () => {
     let n = 0;
@@ -1574,14 +1262,11 @@
     renderLists();
   });
 
-  // ---------- バックアップ・復元・初期化 ----------
+  // バックアップ・復元
   $("exportBtn").onclick = () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
-    const a = el("a", {
-      href: url,
-      download: "gbf_roster_" + new Date().toISOString().slice(0, 10) + ".json"
-    });
+    const a = el("a", { href: url, download: "gbf_roster_" + new Date().toISOString().slice(0, 10) + ".json" });
     document.body.append(a);
     a.click();
     a.remove();
@@ -1600,9 +1285,9 @@
         const hasValidData = parsed && (Array.isArray(parsed.chars) || Array.isArray(parsed["キャラ"]));
         if (!hasValidData) throw new Error("invalid");
         adopt(parsed, true);
-        showToast("backupMsg", "バックアップから復元しました（計" + total() + "件・詳細データ反映済み）！");
+        showToast("backupMsg", "復元しました（計" + total() + "件）！");
       } catch (err) {
-        showToast("backupMsg", "JSONの読み込みに失敗しました。正しいファイルか確認してください。");
+        showToast("backupMsg", "JSONの読み込みに失敗しました。");
       }
       $("importFileInput").value = "";
     };
@@ -1611,12 +1296,12 @@
 
   $("resetInitialBtn").onclick = () => {
     adopt(clone(INITIAL_DATA), true);
-    showToast("backupMsg", "初期データ（297件）を再読み込みしました！");
+    showToast("backupMsg", "初期データに戻しました。");
   };
 
   $("syncJsonBtn").onclick = () => syncExternalJson(false);
 
-  // ---------- 編成相談プロンプト生成 ----------
+  // プロンプト生成
   function itemsFor(e) {
     const pick = arr => arr.filter(x => x.el === e || x.el === "不明");
     return {
@@ -1723,13 +1408,12 @@ ${refSection}【出力形式】
     box.select();
     try {
       document.execCommand("copy");
-      showToast("copyStatus", "コピーしました！Geminiのチャット欄にそのまま貼り付けて送信してください。");
+      showToast("copyStatus", "コピーしました！AIのチャット欄にそのまま貼り付けて送信してください。");
     } catch (e) {
       showToast("copyStatus", "自動コピーに失敗しました。下のテキストエリアを全選択してコピーしてください。");
     }
   };
 
-  // 起動処理
   loadInitial();
   route();
   updatePromptPreview();
