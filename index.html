@@ -705,6 +705,83 @@
       <div class="row">
         <div class="field grow"><label for="advTarget">相手・コンテンツ</label><input id="advTarget" placeholder="例：風古戦場 HELL 150／マグナII（メタトロン・アバター）／六竜"></div>
         <div class="field"><label for="advMode">操作</label>
+          <select id="advMode">
+            <option value="フルオート">フルオート</option>
+            <option value="手動（短期周回・肉集めなど）">手動（短期周回・肉集めなど）</option>
+            <option value="手動（高難度・V2予兆対策）">手動（高難度・V2予兆対策）</option>
+            <option value="セミオート（開幕ポチ＋フルオート）">セミオート（開幕ポチ＋フルオート）</option>
+          </select>
+        </div>
+        <div class="field"><label for="advGoal">重視</label>
+          <select id="advGoal">
+            <option value="バランス（火力と安定の両立）">バランス（火力と安定の両立）</option>
+            <option value="討伐速度・短期火力重視">討伐速度・短期火力重視</option>
+            <option value="耐久・安定クリア重視">耐久・安定クリア重視</option>
+            <option value="ポチ数削減・時短重視">ポチ数削減・時短重視</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label for="advNote">補足・手持ち条件・縛りなど（任意）</label><input id="advNote" placeholder="例：マグナ編成前提／フレ石は超越ルシフェル250想定／終末は4凸"></div>
+      <div class="field">
+        <label for="advRef">参考情報・ボス行動メモ（任意）</label>
+        <textarea id="advRef" rows="3" placeholder="攻略サイトの敵行動表や特殊技メモなどを貼ると、プロンプトに自動挿入されます"></textarea>
+        <span class="hint" id="advRefInfo">攻略サイトのボス行動やメモを貼ると自動でこのブラウザに保存されます。</span>
+      </div>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <span class="hint" id="advScope">抽出対象を計算中...</span>
+        <div class="row">
+          <button type="button" id="previewPromptBtn">プレビュー更新</button>
+          <button type="button" class="primary" id="copyPromptBtn">プロンプトをコピー</button>
+        </div>
+      </div>
+      <div id="copyStatus" class="toast" hidden></div>
+      <textarea id="promptPreview" class="prompt-box" rows="14" readonly></textarea>
+    </section>
+  </div>
+</div>
+
+<script>
+(() => {
+  const LS_KEY = "gbf_roster_note_v3";
+  const THEME_KEY = "gbf_roster_theme_v1";
+  const REF_KEY = "gbf_roster_ref_v1";
+  const REF_MAX = 8000;
+
+  const ELS = ["火", "水", "土", "風", "光", "闇", "不明"];
+  const WTYPES = ["剣", "短剣", "槍", "斧", "杖", "銃", "格闘", "弓", "楽器", "刀"];
+  const KINDS = {
+    chars: "キャラ",
+    weapons: "武器",
+    summons: "召喚石",
+    jobs: "ジョブ"
+  };
+
+  // テーマ切り替え初期化
+  const rootEl = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  function applyTheme(t) {
+    if (t === "dark") {
+      rootEl.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.textContent = "🌙 夜空モード";
+    } else {
+      rootEl.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.textContent = "☀️ 蒼空モード";
+    }
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+  }
+  try {
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    applyTheme(savedTheme === "dark" ? "dark" : "light");
+  } catch (e) {
+    applyTheme("light");
+  }
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const next = rootEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+    });
+  }
+
   // 初期データ（ユーザー提供の297件：キャラ107・武器88・召喚石48・ジョブ54 ＋ 火属性キャラ全17件のdetail完備）
   const INITIAL_DATA = {
     chars: [
@@ -1384,6 +1461,9 @@
     }
     if (k === "weapons") {
       cnt = el("input", { type: "number", min: 1, max: 99, value: it.count || 1, style: "width:5em" });
+      cnt.setAttribute("aria-label", "本数");
+      li.append(cnt);
+    }
     li.append(memo, detailArea);
 
     const ok = el("button", { type: "button", className: "primary", textContent: "保存" });
